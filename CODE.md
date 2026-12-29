@@ -1,6 +1,6 @@
 # The code
 
-For Claude, or anyone who changes the code. This is the Barcelona copy. [MANUAL.md](https://github.com/iggor03/Cordoba/blob/main/MANUAL.md) in the Córdoba repository is the master and says what the app does and which data a city needs. This file says how the code works and how to copy it without new bugs. Last updated: 28 December 2026.
+For Claude, or anyone who changes the code. `MANUAL.md` says what the app does and which data a city needs. This file says how the code works and how to copy it without new bugs. Last updated: 29 December 2026.
 
 **The code in this repository is the real thing.** It already contains every fix. This file explains it and does not replace it. If the two disagree, the code is right: correct this file.
 
@@ -19,13 +19,13 @@ The functions are then the same. New data can still hold new mistakes, such as a
 ## How it is built
 
 - One page, `index.html`, plain JavaScript, no framework and no build step. The map is Leaflet 1.9.4, included as a file.
-- Order of loading: a tiny script at the top sets the theme and language before anything is drawn and loads the one language file. Then `leaflet.js`, `places.js`, `routes.js`, `food.js`, `themes.js`, `guide.js`, and last the big script.
+- Order of loading: a tiny script at the top sets the theme and language before anything is drawn and loads the one language file. Then `leaflet.js`, `places.js`, `routes.js`, `food.js`, `info.js`, `themes.js`, `guide.js`, and last the big script.
 - The big script stands between `{` and `}`, so its names are not visible from outside. Tests that need them add an `Object.assign(window, {...})` before the last lines.
 - `state -> draw() -> page`: a tap changes `S`, then `save()`, then `draw()` draws the map and `render()` the panel. Nothing is changed in the page directly.
 
 ### What the phone stores
 
-`S`, saved under `barcelona-walk`:
+`S`, saved under `cordoba-walk`:
 
 | Name | What |
 |---|---|
@@ -44,6 +44,7 @@ Only what goes through `put(path, value)` reaches the other phones.
 | Part | Main functions |
 |---|---|
 | Food and price levels | `FOODS`, `PRICED`, `money`, `fare`, `suits`, `foodPage`, `foodList`, `foodCard`, `ensure`, `addFood` |
+| Info tab | `infoPage`, `pairs`, `INFO` in `info.js` |
 | Languages | `T` (one text), `translate` (a piece of the page), `foodWord` |
 | Shortest route | `shortest` (exact, up to 16 stops), `nearly` (above that), `dist`, `guess` |
 | Street paths | `path`, `overStreets` (from the saved paths), `findPath` (asked from the foot router) |
@@ -59,7 +60,7 @@ Only what goes through `put(path, value)` reaches the other phones.
 
 ### Without signal (sw.js)
 
-- Three boxes: `barcelona-1` for the app, `barcelona-map-1` for the saved map, `barcelona-audio` for the audio. An update empties only the first.
+- Three boxes: `cordoba-15` for the app, `cordoba-map-1` for the saved map, `cordoba-audio` for the audio. An update empties only the first.
 - App files: the newest version if it answers within 5 seconds, otherwise the saved one. Map pictures: the saved one first. Audio is handled by the page.
 - Every new file must be added to `CORE`, once. Raise the number in `CACHE` with every update.
 
@@ -74,15 +75,6 @@ Only what goes through `put(path, value)` reaches the other phones.
 | Google Maps links | Street View, hours and reviews |
 
 Use them gently: no bulk downloads, and always show the OpenStreetMap credit.
-
-## What is different from the Córdoba app
-
-- **Four days.** `NDAYS` is 4 and `ALL` is `NDAYS + 1`, the "All days" tab. `EACHDAY` lists the days, `pairs()` lays out the day buttons in rows of two. Everywhere the master has 1, 2 and 3 for the two days and both, this copy uses these names.
-- **All days** has more than 16 stops, so `nearly` finds a very short order there. Each single day uses `shortest`, which is exact.
-- **Metro, bus and train.** `RIDES` names the kinds of transport, `transit(to, from)` makes a Google Maps link with public transport, and walks longer than `FARWALK` (1200 metres) show that link. Each sight has its stations in `go` in `places.js`. The texts for each day are in the "Getting around" block of the day list.
-- **Plan of the audio guide.** Drawn for the Sagrada Família, with the words `nat`, `pas`, `glo` and `aps` in `guide.js`.
-- **Catalan** is the sixth language. Its audio is the Spanish one.
-- **Food** comes from the city's register of ground-floor premises (Ajuntament de Barcelona, 2024, CC BY 4.0), not from OpenStreetMap.
 
 ## Changing a function safely
 

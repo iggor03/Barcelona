@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Barcelona walking map</title>
-<meta name="claude:search" content="A phone-shaped walking map of Barcelona, Spain, with 26 numbered sights over four days and a Places page for adding more, and a Food page with about 590 places to eat, filtered by breakfast, lunch, dinner, snack, bar or grocery store. It works out the shortest walking order (a travelling salesman route), draws it on real streets, shows opening hours, prices and arrival times, and follows you along the way. Similar to a small Google Maps tour or audio-guide app.">
+<title>Córdoba walking map</title>
+<meta name="claude:search" content="A phone-shaped walking map of Córdoba, Spain, with 16 numbered sights over two days and a Places page for adding more, and a Food page with about 450 places to eat, filtered by breakfast, lunch, dinner, snack, bar or grocery store. It works out the shortest walking order (a travelling salesman route), draws it on real streets, shows opening hours, prices and arrival times, and follows you along the way. Similar to a small Google Maps tour or audio-guide app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Barcelona"><meta name="theme-color" content="#1f4e9e">
+<meta name="apple-mobile-web-app-title" content="Córdoba"><meta name="theme-color" content="#1f4e9e">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="leaflet.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Reem+Kufi:wght@500;600&family=Rosario:wght@400;500;600;700&display=swap">
 <style>
-/* whitewash walls, cobalt flowerpots, the brick red of Gaudí's arches */
+/* whitewash walls, cobalt flowerpots, the brick red of the Mezquita arches */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141a26);--ink:light-dark(#17202f,#eef1f6);--dim:light-dark(#566175,#a3adbf);--line:light-dark(#dfe3ea,#2c3546);--soft:light-dark(#eef2f9,#1f2839);--blue:light-dark(#1f4e9e,#8fb4f5);--red:light-dark(#b13d24,#f09079);--fill:#1f4e9e;--seen:#d95f02}
 :root{--on:#fff;--onseen:#fff;--star:#b13d24;--bar:var(--bg);--panel:var(--fill);--onpanel:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -24,7 +24,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>
 // colours and language of this phone, set before anything is drawn
-(() => { let s = {}; try { s = JSON.parse(localStorage.getItem('barcelona-walk')) || {}; } catch {} const l = s.look; document.documentElement.dataset.look = l === 'auto' ? matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light' : l === 'light' || l === 'dark' ? l : 'original'; if (/^(es|de|ru|zh|ca)$/.test(s.lang)) { document.documentElement.lang = s.lang === 'zh' ? 'zh-CN' : s.lang; document.write('<script src="' + s.lang + '.js"><\/script>'); } })();
+(() => { let s = {}; try { s = JSON.parse(localStorage.getItem('cordoba-walk')) || {}; } catch {} const l = s.look; document.documentElement.dataset.look = l === 'auto' ? matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light' : l === 'light' || l === 'dark' ? l : 'original'; if (/^(es|de|ru|zh)$/.test(s.lang)) { document.documentElement.lang = s.lang === 'zh' ? 'zh-CN' : s.lang; document.write('<script src="' + s.lang + '.js"><\/script>'); } })();
 </script></head><body>
 <style>
 #app{position:relative;height:100%;max-width:520px;margin:auto;overflow:hidden;overflow:clip;background:var(--bg)}
@@ -44,11 +44,11 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 .pin b{position:absolute;inset:6px 0 auto;text-align:center;color:#fff;font:700 15px/1.3 Figtree,sans-serif}
 .pin.on{transform:rotate(var(--r,0deg)) scale(1.25);transform-origin:50% 100%}
 .food{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #1f4e9e;color:#1f4e9e;box-shadow:0 1px 4px #0005;font:700 18px/21px Figtree,sans-serif;text-align:center}.food.seen{background:var(--seen);border-color:#fff;color:#fff}
-/* light: tall brick arches in the shape Gaudí used */
+/* light: red and cream arches of the Mezquita */
 [data-look=light] body,[data-look=light] #app{font-family:Rosario,Figtree,system-ui,sans-serif}[data-look=light] #map{background:#f6ead3}
 [data-look=light] .top button{color:#fbe6c8}[data-look=light] .top button[aria-pressed=true]{background:#fbf1de;color:#8e2f1e}
 [data-look=light] .side button,[data-look=light] #gear{border-radius:24px 24px 8px 8px}[data-look=light] .go,[data-look=light] .alt{border-radius:20px 20px 8px 8px}
-[data-look=light] #sheet{border-radius:0}[data-look=light] #sheet::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:44px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 44'%3E%3Cpath fill='%23b13d24' d='M2.0 48.0 L7.3 38.8 L12.7 30.6 L24.3 36.5 L20.7 41.9 L17.0 48.0Z'/%3E%3Cpath fill='%23fbf1de' d='M12.7 30.6 L18.0 23.6 L23.3 17.6 L31.7 28.0 L28.0 31.9 L24.3 36.5Z'/%3E%3Cpath fill='%23b13d24' d='M23.3 17.6 L28.7 12.7 L34.0 8.9 L39.0 22.2 L35.3 24.7 L31.7 28.0Z'/%3E%3Cpath fill='%23fbf1de' d='M34.0 8.9 L39.3 6.2 L44.7 4.5 L46.3 19.4 L42.7 20.4 L39.0 22.2Z'/%3E%3Cpath fill='%23b13d24' d='M44.7 4.5 L50.0 4.0 L55.3 4.5 L53.7 19.4 L50.0 19.0 L46.3 19.4Z'/%3E%3Cpath fill='%23fbf1de' d='M55.3 4.5 L60.7 6.2 L66.0 8.9 L61.0 22.2 L57.3 20.4 L53.7 19.4Z'/%3E%3Cpath fill='%23b13d24' d='M66.0 8.9 L71.3 12.7 L76.7 17.6 L68.3 28.0 L64.7 24.7 L61.0 22.2Z'/%3E%3Cpath fill='%23fbf1de' d='M76.7 17.6 L82.0 23.6 L87.3 30.6 L75.7 36.5 L72.0 31.9 L68.3 28.0Z'/%3E%3Cpath fill='%23b13d24' d='M87.3 30.6 L92.7 38.8 L98.0 48.0 L83.0 48.0 L79.3 41.9 L75.7 36.5Z'/%3E%3Cpath d='M0 40h17v4H0zM83 40h17v4H83z' fill='%238e2f1e'/%3E%3C/svg%3E") 50% 100%/100px 44px repeat-x}[data-look=light] #sheet.raised::before,[data-look=light] #sheet.drag::before{display:none}
+[data-look=light] #sheet{border-radius:0}[data-look=light] #sheet::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:44px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 44'%3E%3Cpath fill='%23b13d24' d='M2.0 48.0 L2.7 40.8 L4.9 33.9 L19.0 38.3 L17.5 43.1 L17.0 48.0Z'/%3E%3Cpath fill='%23fbf1de' d='M4.9 33.9 L8.4 27.4 L13.2 21.5 L24.7 29.8 L21.4 33.8 L19.0 38.3Z'/%3E%3Cpath fill='%23b13d24' d='M13.2 21.5 L19.1 16.4 L26.0 12.3 L33.5 23.4 L28.8 26.3 L24.7 29.8Z'/%3E%3Cpath fill='%23fbf1de' d='M26.0 12.3 L33.6 9.2 L41.7 7.3 L44.3 20.1 L38.7 21.3 L33.5 23.4Z'/%3E%3Cpath fill='%23b13d24' d='M41.7 7.3 L50.0 6.7 L58.3 7.3 L55.7 20.1 L50.0 19.6 L44.3 20.1Z'/%3E%3Cpath fill='%23fbf1de' d='M58.3 7.3 L66.4 9.2 L74.0 12.3 L66.5 23.4 L61.3 21.3 L55.7 20.1Z'/%3E%3Cpath fill='%23b13d24' d='M74.0 12.3 L80.9 16.4 L86.8 21.5 L75.3 29.8 L71.2 26.3 L66.5 23.4Z'/%3E%3Cpath fill='%23fbf1de' d='M86.8 21.5 L91.6 27.4 L95.1 33.9 L81.0 38.3 L78.6 33.8 L75.3 29.8Z'/%3E%3Cpath fill='%23b13d24' d='M95.1 33.9 L97.3 40.8 L98.0 48.0 L83.0 48.0 L82.5 43.1 L81.0 38.3Z'/%3E%3Cpath d='M0 38h18v6H0zM82 38h18v6H82z' fill='%238e2f1e'/%3E%3C/svg%3E") 50% 100%/100px 44px repeat-x}[data-look=light] #sheet.raised::before,[data-look=light] #sheet.drag::before{display:none}
 [data-look=light] .food{border-color:#a83a25;color:#a83a25;background:#fff7e8}[data-look=light] #here button{background:#fbf1de;color:#8e2f1e}
 /* dark: warm lanterns at night */
 [data-look=dark] #map{background:#241b2c}[data-look=dark] #sheet{background:linear-gradient(#2c2136,#1c1523 60%);box-shadow:0 -8px 40px #ffb34726}
@@ -61,10 +61,10 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 </style>
 <div id="app">
   <div id="edge" aria-hidden="true"></div>
-  <div id="map" aria-label="Map of Barcelona"></div>
+  <div id="map" aria-label="Map of Córdoba"></div>
   <div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
   <div class="top" role="group" aria-label="Which walk">
-    <button id="t1" data-day="1">Day 1</button><button id="t2" data-day="2">Day 2</button><button id="t8" data-day="3">Day 3</button><button id="t9" data-day="4">Day 4</button><button id="t6" data-day="f">Food</button><button id="t3" data-day="5">All days</button><button id="t4" data-day="0">Places</button><button id="t5" data-day="h">History</button><button id="t7" data-day="g">Go to</button>
+    <button id="t1" data-day="1">Day 1</button><button id="t2" data-day="2">Day 2</button><button id="t6" data-day="f">Food</button><button id="t3" data-day="3">Both</button><button id="t4" data-day="0">Places</button><button id="t5" data-day="h">History</button><button id="t7" data-day="g">Go to</button><button id="t8" data-day="i">Info</button>
   </div>
   <button id="gear" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg></button>
   <button id="mini" hidden></button>
@@ -109,7 +109,6 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
   #one dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0;padding:12px 14px;background:var(--soft);border-radius:14px;font-size:15px}#one dt{color:var(--dim)}#one dd{margin:0}
   #one ul{list-style:none;margin:14px 0 0;padding:0;font-size:15px}#one li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}#one li.now{font-weight:700}
   .link{border:0;background:none;padding:12px 0;min-height:44px;font-weight:600;color:var(--blue)}
-  .ride{display:inline-block;padding:8px 0;font-weight:600;color:var(--blue);text-decoration:none}
   .food-list{margin:0;padding-left:18px}.food-list li{margin:6px 0}
   .note{font-size:14px;color:var(--dim);margin-top:14px}
   #here{position:absolute;z-index:7;left:12px;right:72px;top:calc(max(10px,env(safe-area-inset-top)) + 64px);background:var(--panel);color:var(--onpanel);border-radius:18px;padding:14px 16px;box-shadow:0 6px 24px #0005}
@@ -131,7 +130,8 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
   #gear{position:absolute;z-index:5;left:12px;top:calc(max(10px,env(safe-area-inset-top)) + 84px);width:48px;height:48px;border:0;border-radius:14px;background:var(--bg);box-shadow:0 2px 10px #0003;display:grid;place-items:center;color:var(--blue)}
   #settings{position:absolute;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
   #settings header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}#settings h1{font-size:28px}#settings header .alt{flex:none;padding:0 18px}#settings h2{font-size:20px;margin:26px 0 10px}
-  .typ{margin-top:14px}.typ summary{padding:10px 0;font-weight:600;color:var(--blue);cursor:pointer}.fare{margin:0!important;display:grid;grid-template-columns:1fr auto;gap:0}.fare dt,.fare dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}.fare dd{font-weight:600;text-align:right}
+  .taste .link{padding:0;min-height:32px;font-size:inherit}.info p{margin-top:10px}.info .fare dd{font-weight:400}
+  .typ{margin-top:6px}.typ summary{padding:10px 0;font-weight:600;color:var(--blue);cursor:pointer}.fare{margin:0!important;display:grid;grid-template-columns:1fr auto;gap:0}.fare dt,.fare dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}.fare dd{font-weight:600;text-align:right}
   .pickone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pickone button{display:grid;gap:2px;align-content:start;text-align:left;padding:8px 8px 12px;min-height:52px;border:2px solid var(--line);border-radius:16px;background:none;color:var(--ink)}.pickone button[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
   .pickone b{font-size:17px;padding:0 6px}.pickone small{font-size:14px;line-height:1.35;color:var(--dim);padding:0 6px}.pickone svg{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px}.pickone .word{padding:13px 8px;text-align:center}.pickone button:disabled{opacity:.55;cursor:default}
@@ -145,27 +145,25 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
     <div id="body"></div>
   </section>
 </div>
-<script src="leaflet.js"></script><script src="places.js"></script><script src="routes.js"></script><script src="food.js"></script><script src="themes.js"></script><script src="guide.js"></script>
+<script src="leaflet.js"></script><script src="places.js"></script><script src="routes.js"></script><script src="food.js"></script><script src="info.js"></script><script src="themes.js"></script><script src="guide.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), by = Object.fromEntries(PLACES.map(p => [p.id, p]));
-const read = () => { try { return JSON.parse(localStorage.getItem('barcelona-walk')) || {}; } catch { return {}; } };
+const read = () => { try { return JSON.parse(localStorage.getItem('cordoba-walk')) || {}; } catch { return {}; } };
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
-// how many days the trip has. ALL is the tab that shows every day in one route. With NDAYS = 2 this is the same as in Cordoba
-const NDAYS = 4, ALL = NDAYS + 1, EACHDAY = Array.from({ length: NDAYS }, (_, i) => i + 1);
-const S = Object.assign({ day: 1, date: iso(tomorrow), time: '10:00', start: { 1: 'boqueria', 2: 'pedrera', 3: 'sagrada', 4: 'palauguell', 5: 'boqueria' }, loop: false, seen: [], skip: [], added: {}, custom: [], far: {} }, read());
+const S = Object.assign({ day: 1, date: iso(tomorrow), time: '10:00', start: { 1: 'mezquita', 2: 'best', 3: 'mezquita' }, loop: false, seen: [], skip: [], added: {}, custom: [], far: {} }, read());
 // food places get a fixed id made from their position, so the same restaurant is one place on every phone
 const KIND = { restaurant: 'Restaurant', cafe: 'Café', bar: 'Bar', quick: 'Quick food', ice: 'Ice cream', bakery: 'Bakery', grocery: 'Groceries' }, FOODS = [], foodOf = {}, DISH = typeof DISHES === 'undefined' ? [] : DISHES;
 for (const [type, text] of Object.entries(typeof FOOD_RAW === 'undefined' ? {} : FOOD_RAW)) for (const e of text.split(';')) {
   const [name, cui, a, b] = e.split('|'), m = { restaurant: 'lunch dinner', quick: 'lunch dinner', bar: 'lunch dinner bar', cafe: 'breakfast snack', bakery: 'breakfast snack', ice: 'snack', grocery: 'grocery' }[type];
   FOODS.push({ id: 'c9' + (a + b).replace(/\D/g, ''), name, type, at: [a, b].map((v, i) => +(v.includes('.') ? v : FOOD_BASE[i] + v)), meals: cui === 'churros' ? m + ' breakfast snack' : m, coffee: 0, local: cui === 'local' || DISH.some(d => d[2].includes(name)), kind: cui === 'local' ? KIND[type] + ', local food' : cui && cui !== KIND[type].toLowerCase() ? (type === 'grocery' ? cui[0].toUpperCase() + cui.slice(1) : KIND[type] + ', ' + cui) : KIND[type] });
 }
-if (FOODS.length) FOODS.push({ id: 'gats', name: '4 Gats', type: 'restaurant', at: by.gats.at, meals: 'breakfast lunch dinner snack coffee', local: true, kind: 'Restaurant, historic café' }, { id: 'santacat', name: 'Mercat de Santa Caterina', type: 'restaurant', at: by.santacat.at, meals: 'lunch', local: true, kind: 'Food market, many stalls' });
+if (FOODS.length) FOODS.push({ id: 'santos', name: 'Bar Santos', type: 'bar', at: by.santos.at, meals: 'lunch dinner bar snack', local: true, kind: 'Bar, potato omelette' }, { id: 'victoria', name: 'Mercado Victoria', type: 'restaurant', at: by.victoria.at, meals: 'lunch dinner', local: true, kind: 'Food market, many stalls' });
 // price level: what one person spends compared with the typical price in this city for the same kind of food (food.js)
 const TYPICAL = typeof FOOD_TYPICAL === 'undefined' ? {} : FOOD_TYPICAL, CASH = typeof MONEY === 'undefined' ? { code: 'EUR', sign: '€' } : MONEY;
 const PRICED = {}; if (typeof FOOD_PRICE !== 'undefined') for (const [k, t] of Object.entries(FOOD_PRICE)) for (const [n, v] of Object.entries(t)) PRICED[n] = [v, k];
-const money = v => new Intl.NumberFormat({ en: 'en-GB', es: 'es-ES', de: 'de-DE', ru: 'ru-RU', zh: 'zh-CN', ca: 'ca-ES' }[S.lang || 'en'], { style: 'currency', currency: CASH.code, currencyDisplay: 'narrowSymbol', minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: v % 1 ? 2 : 0 }).format(v);
+const money = v => new Intl.NumberFormat({ en: 'en-GB', es: 'es-ES', de: 'de-DE', ru: 'ru-RU', zh: 'zh-CN' }[S.lang || 'en'], { style: 'currency', currency: CASH.code, currencyDisplay: 'narrowSymbol', minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: v % 1 ? 2 : 0 }).format(v);
 FOODS.forEach(f => {
   foodOf[f.id] = f; 
   if (f.type === 'cafe' && !/bubble|tea|juice|taberna|tapas|tetería|salón de té|zumer|churr/i.test(f.name + f.kind) || f.type !== 'cafe' && /caf[eé]|coffee|granier/i.test(f.name)) f.meals += ' coffee';
@@ -174,13 +172,13 @@ FOODS.forEach(f => {
   const part = f.each / TYPICAL[f.kindOf === 'quick' ? 'dinner' : f.kindOf]; f.price = f.type === 'grocery' || !f.each ? 0 : part <= .8 ? 1 : part >= 1.25 ? 3 : 2;
 });
 const EURO = [0, 1, 2, 3].map(n => CASH.sign.repeat(n)), PRICE = ['', 'Cheap', 'Medium', 'Expensive'], EACH = ['', 'below the typical price here', 'around the typical price here', 'above the typical price here'];
-const FARE = { coffee: 'Coffee with milk', breakfast: 'Coffee and a small sandwich', lunch: 'Set lunch', dinner: 'Restaurant dinner', beer: 'Small beer', snack: 'Ice cream or churros', quick: 'Burger or kebab meal' };
+const FARE = { coffee: 'Coffee with milk', breakfast: 'Coffee and toast', lunch: 'Set lunch', dinner: 'Restaurant dinner', beer: 'Small beer', snack: 'Ice cream or churros', quick: 'Burger or kebab meal' };
 const fare = ks => `<dl class="fare">${ks.filter(k => TYPICAL[k]).map(k => `<dt>${FARE[k]}</dt><dd>${money(TYPICAL[k])}</dd>`).join('')}</dl>`;
 const kindOf = i => foodOf[i]?.kind || 'Your place', stayOf = i => foodOf[i] ? { grocery: 15, ice: 10, bakery: 15, cafe: 30, quick: 30 }[foodOf[i].type] || 60 : 20;
 S.custom.forEach(p => { p.kind = kindOf(p.id); PLACES.push(p); by[p.id] = p; });
 // language and look belong to this phone only: they are saved here and never sent to the shared trip
-// every language file (es.js, de.js, ru.js, zh.js, ca.js) has the same shape; only the chosen one is loaded, at the top of the page
-const LANG = { en: 'English', es: 'Español', de: 'Deutsch', ru: 'Русский', zh: '中文', ca: 'Català' }, TX = window.LANGS?.[S.lang];
+// every language file (es.js, de.js, ru.js, zh.js) has the same shape; only the chosen one is loaded, at the top of the page
+const LANG = { en: 'English', es: 'Español', de: 'Deutsch', ru: 'Русский', zh: '中文' }, TX = window.LANGS?.[S.lang];
 const T = s => {
   if (!TX) return s; if (Object.hasOwn(TX.words, s)) return TX.words[s];
   const far = v => /^[\d.,]+ k?m$/.test(v) ? v.replace(/k?m$/, u => TX.units[u === 'm' ? 0 : 1]) : v;
@@ -199,7 +197,7 @@ function translate(root) {
 if (TX) { translate($('#app')); new MutationObserver(l => l.forEach(m => m.type === 'characterData' ? translate(m.target) : m.addedNodes.forEach(n => n.isConnected && translate(n)))).observe($('#app'), { childList: true, subtree: true, characterData: true }); }
 let view = 'route', picking = null;
 if (S.date < iso(new Date())) S.date = iso(tomorrow);
-const save = () => { try { localStorage.setItem('barcelona-walk', JSON.stringify(S)); } catch {} };
+const save = () => { try { localStorage.setItem('cordoba-walk', JSON.stringify(S)); } catch {} };
 
 /* ---------- distance and shortest route ---------- */
 const metres = (a, b) => { const k = Math.PI / 180, x = (b[1] - a[1]) * k * Math.cos((a[0] + b[0]) / 2 * k), y = (b[0] - a[0]) * k; return Math.hypot(x, y) * 6371000; };
@@ -278,8 +276,8 @@ function path(a, b) {
 const mins = t => { const [h, m] = t.split(':'); return +h * 60 + +m; }, clock = m => `${Math.floor(m / 60) % 24}:${String(Math.round(m) % 60).padStart(2, '0')}`;
 const dateOf = n => { const [y, m, d] = S.date.split('-'); return new Date(+y, m - 1, +d + n); };
 const dayOf = p => S.skip.includes(p.id) ? 0 : S.added[p.id] || p.day, isSeen = id => S.seen.includes(id);
-const dayDate = p => dateOf((S.added[p.id] || p.day || 1) - 1), DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const HOLIDAYS = ['01-01', '01-06', '03-26', '03-29', '05-01', '05-17', '06-24', '09-11', '09-24', '10-12', '11-01', '12-06', '12-08', '12-25', '12-26']; // Barcelona 2027. Good Friday, Easter Monday and Whit Monday move every year
+const dayDate = p => dateOf((S.added[p.id] || p.day) === 2 ? 1 : 0), DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const HOLIDAYS = ['01-01', '01-06', '02-28', '05-01', '08-15', '10-12', '11-02', '12-07', '12-08', '12-25'];
 function hoursOn(p, d) {
   if (!p.hours) return null; const md = iso(d).slice(5);
   if (p.shut?.includes(md)) return { text: 'Closed', closed: true };
@@ -304,9 +302,9 @@ const wear = () => { look = wanted(); C = LOOKS[look]; document.documentElement.
 wear();
 
 /* ---------- map ---------- */
-const AREA = [[41.345, 2.115], [41.435, 2.225]]; // how far the map goes: about 9 by 10 km. The live map covers all of it, the saved map the centre and every sight on foot
-const map = L.map('map', { zoomControl: false, attributionControl: false, zoomSnap: .25, minZoom: 13, maxZoom: 19, maxBounds: AREA, maxBoundsViscosity: 1, bounceAtZoomLimits: false });
-map.setView([41.3825, 2.1745], 16);
+const AREA = [[37.834, -4.820], [37.920, -4.739]]; // how far the map goes: about 7 by 9.5 km. The live map covers all of it, the saved map only the old town
+const map = L.map('map', { zoomControl: false, attributionControl: false, zoomSnap: .25, minZoom: 13.5, maxZoom: 19, maxBounds: AREA, maxBoundsViscosity: 1, bounceAtZoomLimits: false });
+map.setView([37.8795, -4.7805], 16);
 map.createPane('far').style.zIndex = 201; map.createPane('near').style.zIndex = 202; map.createPane('live').style.zIndex = 203;
 // weak signal: a picture that fails is hidden and asked for again, a little later each time
 const again = (alive, go, n = 0) => setTimeout(() => { if (alive()) navigator.onLine === false ? again(alive, go, n) : go(n + 1); }, Math.min(30, 2 * 2 ** n) * 1000);
@@ -336,7 +334,7 @@ const levels = () => { // the saved map lies under the live one, so there is alw
 map.on('zoomend', levels); levels();
 // With signal the live map loads. In the Claude preview, or without signal, the saved map stays.
 const probe = new Image(); let asks = 0; probe.crossOrigin = 'anonymous'; probe.onload = () => { if (live) return; live = true; levels(); draw(false); };
-const askLive = () => { if (!live) probe.src = 'https://tile.openstreetmap.org/16/33163/24478.png' + (asks++ ? '?again=' + asks : ''); };
+const askLive = () => { if (!live) probe.src = 'https://tile.openstreetmap.org/16/31897/25306.png' + (asks++ ? '?again=' + asks : ''); };
 probe.onerror = () => again(() => !live, askLive, Math.min(asks, 4)); addEventListener('online', askLive); document.addEventListener('visibilitychange', () => document.hidden || askLive()); askLive();
 
 const over = L.layerGroup().addTo(map); let me = null, meMark = null, tour = { order: [], total: 0 }, line = [], open = null, walk = null, watch = null;
@@ -344,7 +342,7 @@ const ARCH = c => `<svg viewBox="0 0 36 46"><path d="M18 46 11 35H7V25C2.5 21 1 
 const colour = p => isSeen(p.id) ? C.seen : C.pin;
 // a numbered pin: an arch, or a lantern in the dark look
 const flagIcon = (text, c, on, seen) => look === 'dark' ? L.divIcon({ className: '', html: `<div class="lamp ${on ? 'on' : ''} ${seen ? 'seen' : ''}" style="${seen ? '' : `background:${c}`}">${text}</div>`, iconSize: [32, 32], iconAnchor: [16, 16] }) : L.divIcon({ className: '', html: `<div class="pin ${on ? 'on' : ''}">${ARCH(c)}<b>${text}</b></div>`, iconSize: [36, 46], iconAnchor: [18, 46] });
-const onDay = d => PLACES.filter(p => dayOf(p) && (d === ALL || dayOf(p) === d)), stops = () => onDay(S.day);
+const onDay = d => PLACES.filter(p => dayOf(p) && (d === 3 || dayOf(p) === d)), stops = () => onDay(S.day);
 
 function plan() {
   const ids = stops().map(p => p.id).filter(i => !(S.start[S.day] === 'me' && me && isSeen(i)));
@@ -362,7 +360,7 @@ function draw(fit = true) {
   real.forEach((id, i) => { const p = by[id]; L.marker(p.at, { icon: flagIcon(isSeen(id) ? '✓' : guideIds?.includes(id) ? guideIds.indexOf(id) + 1 : i + 1, colour(p), open === id, isSeen(id)), title: p.name, zIndexOffset: open === id ? 900 : 0 }).on('click', () => show(id)).addTo(over); });
   // visited places stay on the map even when the route no longer needs to go there
   if (view === 'go' && !guideIds) goDots();
-  if (!solo) PLACES.filter(p => !p.far && !real.includes(p.id) && (!dayOf(p) || isSeen(p.id) && (S.day === ALL || dayOf(p) === S.day))).forEach(p => L.marker(p.at, { icon: L.divIcon({ className: '', html: `<div class="food ${isSeen(p.id) ? 'seen' : ''}">${isSeen(p.id) ? '✓' : '+'}</div>`, iconSize: [28, 28] }), title: p.name }).on('click', () => show(p.id)).addTo(over));
+  if (!solo) PLACES.filter(p => !p.far && !real.includes(p.id) && (!dayOf(p) || isSeen(p.id) && (S.day === 3 || dayOf(p) === S.day))).forEach(p => L.marker(p.at, { icon: L.divIcon({ className: '', html: `<div class="food ${isSeen(p.id) ? 'seen' : ''}">${isSeen(p.id) ? '✓' : '+'}</div>`, iconSize: [28, 28] }), title: p.name }).on('click', () => show(p.id)).addTo(over));
   if (fit) whole(); render();
 }
 const whole = () => { if (turning) setTurn(false); if (walk) free = true; map.invalidateSize(); if (line.length) map.fitBounds(L.latLngBounds(line), { paddingTopLeft: [30, 130], paddingBottomRight: [72, peek + (look === 'light' ? 66 : 24)], animate: false }); };
@@ -387,44 +385,40 @@ $('#grab').onclick = () => { if (!moved) move(at === 'low' ? 'mid' : 'low'); mov
 
 const km = m => m < 950 ? Math.round(m / 10) * 10 + ' m' : (TX?.comma ? (m / 1000).toFixed(1).replace('.', ',') : (m / 1000).toFixed(1)) + ' km', pace = m => Math.max(1, Math.round(m / 75)); // 4.5 km/h
 const maps = p => `https://www.google.com/maps/dir/?api=1&destination=${p.at[0]},${p.at[1]}&travelmode=walking`;
-// the same way by metro, bus or train, worked out by Google Maps. from: empty = where you are now
-const transit = (to, from) => `https://www.google.com/maps/dir/?api=1${from ? `&origin=${from.join(',')}` : ''}&destination=${to.join(',')}&travelmode=transit`;
-const RIDES = [['metro', 'Metro'], ['train', 'Train'], ['bus', 'Bus'], ['funicular', 'Funicular']], FARWALK = 1200; // a walk longer than this (metres) also offers metro or bus
 const longDate = d => `${DAYS[d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`;
 
 let tabNow = ''; // bring the chosen tab into view, and leave part of its neighbour showing
 function showTab() { const t = document.querySelector('.top'), b = t.querySelector('[aria-pressed=true]'); if (!b || b.id === tabNow) return; const first = !tabNow; tabNow = b.id; t.scrollTo({ left: b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2, behavior: first || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
-function render() { walk ? walking() : picking ? pick() : open ? single(by[open]) : view === 'places' ? places() : view === 'history' ? history_() : view === 'food' ? foodPage() : view === 'go' ? pickedFood ? foodCard(foodOf[pickedFood]) : goPage() : list(); sheet.querySelectorAll('.stop[data-id]').forEach(e => e.classList.toggle('aud', hasAudio(e.dataset.id))); translate(sheet); measure(); setTimeout(showTab); document.querySelectorAll('.top button').forEach(b => b.setAttribute('aria-pressed', solo ? b.dataset.day === 'g' : view !== 'route' ? b.dataset.day === ({ places: '0', history: 'h', food: 'f', go: 'g' })[view] : +b.dataset.day === S.day)); $('#loc').setAttribute('aria-pressed', watch !== null); }
+function render() { walk ? walking() : picking ? pick() : open ? single(by[open]) : view === 'places' ? places() : view === 'history' ? history_() : view === 'food' ? foodPage() : view === 'info' ? infoPage() : view === 'go' ? pickedFood ? foodCard(foodOf[pickedFood]) : goPage() : list(); sheet.querySelectorAll('.stop[data-id]').forEach(e => e.classList.toggle('aud', hasAudio(e.dataset.id))); translate(sheet); measure(); setTimeout(showTab); document.querySelectorAll('.top button').forEach(b => b.setAttribute('aria-pressed', solo ? b.dataset.day === 'g' : view !== 'route' ? b.dataset.day === ({ places: '0', history: 'h', food: 'f', go: 'g', info: 'i' })[view] : +b.dataset.day === S.day)); $('#loc').setAttribute('aria-pressed', watch !== null); }
 
 function list() {
-  const o = tour.order, day = dateOf(S.day === ALL ? 0 : S.day - 1), n = new Set(o.filter(x => x !== 'me')).size;
-  $('#head').innerHTML = `<h1>${['', 'La Rambla and the Gothic Quarter', 'Passeig de Gràcia and El Born', 'Sagrada Família and the hills', 'Harbour and Montjuïc', 'All of Barcelona'][S.day]}</h1>
+  const o = tour.order, day = dateOf(S.day === 2 ? 1 : 0), n = new Set(o.filter(x => x !== 'me')).size;
+  $('#head').innerHTML = `<h1>${S.day === 3 ? 'All of Córdoba' : S.day === 1 ? 'Mezquita and the old town' : 'Squares and patios'}</h1>
     <p>${n} stops, ${km(tour.total)}, about ${pace(tour.total)} min on foot</p>
     <div class="row"><button class="go" id="walk">Start walking</button><button class="alt" id="demo">Demo walk</button></div>`;
   let t = mins(S.time), rows = '', k = 0;
   o.forEach((id, i) => {
-    if (i) { const d = dist(o[i - 1], id); t += d / 75; rows += `<div class="walk">${km(d)}, ${pace(d)} min walk${d > FARWALK ? `<br><a class="ride" href="${transit(spot(id), spot(o[i - 1]))}" target="_blank" rel="noopener">🚇 Or by metro or bus</a>` : ''}</div>`; }
+    if (i) { const d = dist(o[i - 1], id); t += d / 75; rows += `<div class="walk">${km(d)}, ${pace(d)} min walk</div>`; }
     if (id === 'me') { rows += '<div class="stop"><i>•</i><span><b>Where you are now</b></span></div>'; return; }
-    if (tour.closed && i === o.length - 1) { rows += `<div class="stop"><i>↩</i><span><b>Back at the start</b></span>${S.day < ALL ? `<time>${clock(t)}</time>` : ''}</div>`; return; }
-    const p = by[id], w = warning(p, S.day < ALL ? t : null), h = hoursOn(p, dayDate(p)); k++;
-    rows += `<button class="stop ${isSeen(id) ? 'seen' : ''}" data-id="${id}"><i>${isSeen(id) ? '✓' : k}</i><span><b>${p.name}</b><small>${isSeen(id) ? 'Visited. ' : ''}${p.kind}, about ${p.stay} min</small>${w ? `<small class="bad">${w}</small>` : h ? `<small>${h.text}</small>` : ''}</span>${S.day < ALL ? `<time>${clock(t)}</time>` : ''}</button>`;
+    if (tour.closed && i === o.length - 1) { rows += `<div class="stop"><i>↩</i><span><b>Back at the start</b></span>${S.day < 3 ? `<time>${clock(t)}</time>` : ''}</div>`; return; }
+    const p = by[id], w = warning(p, S.day < 3 ? t : null), h = hoursOn(p, dayDate(p)); k++;
+    rows += `<button class="stop ${isSeen(id) ? 'seen' : ''}" data-id="${id}"><i>${isSeen(id) ? '✓' : k}</i><span><b>${p.name}</b><small>${isSeen(id) ? 'Visited. ' : ''}${p.kind}, about ${p.stay} min</small>${w ? `<small class="bad">${w}</small>` : h ? `<small>${h.text}</small>` : ''}</span>${S.day < 3 ? `<time>${clock(t)}</time>` : ''}</button>`;
     t += p.stay;
   });
   const gone = stops().filter(p => isSeen(p.id) && !o.includes(p.id));
   $('#body').innerHTML = `<div class="opts">
-      <label for="date">${S.day > 1 && S.day < ALL ? 'Day 1 date' : 'First day'}<input id="date" type="date" value="${S.date}"></label>
+      <label for="date">${S.day === 2 ? 'Day 1 date' : 'First day'}<input id="date" type="date" value="${S.date}"></label>
       <label for="time">Set off at<input id="time" type="time" value="${S.time}"></label>
       <label for="start">Start from<select id="start"><option value="best">Wherever is shortest</option><option value="me">My location</option>${stops().map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select></label>
       <label for="end">Finish<select id="end"><option value="0">At the last stop</option><option value="1">Back at the start</option></select></label></div>
     <p class="save">${tour.exact ? `<b>Shortest possible route.</b> Every order of these ${n} stops was compared using walking distances.` : `<b>Optimised route.</b> With ${n} stops there are too many orders to compare them all, so this one is very close to the shortest.`}</p>
-    <h2>${S.day === ALL ? 'All stops in one route' : longDate(day)}</h2>${rows}
+    <h2>${S.day === 3 ? 'All stops in one route' : longDate(day)}</h2>${rows}
     ${gone.length ? `<h2>Already visited</h2>${gone.map(p => `<button class="stop seen" data-id="${p.id}"><i>✓</i><span><b>${p.name}</b><small>Visited. ${p.kind}</small></span></button>`).join('')}` : ''}
     <button class="link" id="more">Add or remove places</button>
     ${S.seen.length ? `<br><button class="link" id="reset">Clear everything visited${S.trip ? ' for everyone' : ''}</button>` : ''}
     <br><button class="link" id="eat">Find somewhere to eat</button>${typeof GUIDE2 === 'undefined' ? '' : '<button class="link" data-tour="all">All audio guides</button>'}
-    <h2>Getting around</h2><ul class="food-list">${S.day < ALL ? `<li>${["Day 1 is all on foot from La Rambla. Nearest metro: Liceu (L3), and Jaume I (L4) at the other end.", "To start: metro L3 from Liceu to Diagonal. Back from the park: metro L1 from Arc de Triomf to Catalunya.", "To start: metro L3 from Liceu to Diagonal, then L5 to Sagrada Família. For the climb to the Bunkers: metro L5 from Sant Pau to El Carmel, then bus 119. Back from Park Güell: bus 24 to Plaça Catalunya.", "From Columbus to the Magic Fountain: metro L3 from Drassanes to Espanya. Escalators go up to the MNAC. To the castle and back: bus 150, or the funicular from Paral·lel."][S.day - 1]}</li>` : ''}<li>T-casual: 10 trips for €13.60 in 2027, on metro, bus, tram and city trains. Each person needs their own. A single ticket costs €3.</li><li>From the airport: the R2 Nord train from T2 takes the T-casual. The Aerobús goes from both terminals to Plaça Catalunya for about €7.75. Metro L9 needs its own ticket, €6.15.</li><li>The metro runs until midnight, until 2:00 on Fridays and all night on Saturdays.</li></ul>
-    <h2>Good to know</h2><ul class="food-list"><li>Most museums close on Mondays. The Sagrada Família, Park Güell, La Pedrera, Casa Batlló and Montjuïc Castle stay open.</li><li>Book the Sagrada Família, Park Güell and the Gaudí houses online before you come.</li><li>On the first Sunday of the month the Picasso Museum, MNAC, Plaça del Rei and Palau Güell are free.</li><li>Watch your bag on La Rambla, in the metro and at the beach.</li><li>Emergencies: 112</li></ul>
-    <p class="note">Hours and prices are winter ones, checked on 28 December 2026. They can change, so confirm the big ones the day before. Walking times assume 4.5 km/h.</p>`;
+    <h2>Good to know</h2><ul class="food-list"><li>Most monuments close on Mondays. The Mezquita and the Calahorra Tower stay open.</li><li>Bring ID. EU citizens get into the synagogue and the state museums free.</li><li>From the train station it is about 25 minutes on foot to the Mezquita.</li><li>Emergencies: 112</li></ul>
+    <p class="note">Hours and prices are winter ones, checked on 26 December 2026. They can change, so confirm the big ones the day before. Walking times assume 4.5 km/h.</p>`;
   $('#start').value = S.start[S.day] === 'me' && !me ? 'best' : [...$('#start').options].some(x => x.value === S.start[S.day]) ? S.start[S.day] : 'best'; $('#end').value = S.loop ? 1 : 0;
 }
 
@@ -436,7 +430,6 @@ function single(p) {
     <div class="row">${p.far ? '' : `<button class="go" data-gonow="${p.id}">Go there now</button>`}${isSeen(p.id) || p.far ? markButton(p.id) : markButton(p.id).replace('"go ', '"alt ')}</div>
     <div class="row" style="margin-top:8px"><a class="alt" href="${maps(p)}" target="_blank" rel="noopener">Google Maps</a><a class="alt" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.at[0]}%2C${p.at[1]}" target="_blank" rel="noopener">Street View</a></div>${hasAudio(p.id) ? `<button class="go" data-tour="${p.id}" style="margin-top:8px;width:100%">🎧 Audio guide</button>` : ''}`;
   $('#body').innerHTML = `<div id="one">${isSeen(p.id) ? '<p class="note">Tap ✓ Visited again if you have not been here yet.</p>' : ''}<dl>${p.price ? `<dt>Price</dt><dd>${p.price}</dd>` : ''}<dt>Time</dt><dd>${p.stay >= 120 ? Math.round(p.stay / 30) / 2 + ' hours' : 'About ' + p.stay + ' min'}</dd>${h ? `<dt>${DAYS[d.getDay()]}</dt><dd class="${w ? 'bad' : ''}">${h.text}</dd>` : ''}</dl>
-    ${p.go ? `<h2 style="font-size:20px;padding-top:4px">Getting there</h2><dl>${RIDES.filter(([k]) => p.go[k]).map(([k, t]) => `<dt>${t}</dt><dd>${p.go[k]}</dd>`).join('')}</dl>` : ''}<a class="alt" href="${transit(p.at)}" target="_blank" rel="noopener">🚇 By metro, bus or train</a>
     ${p.custom ? `<label class="name" for="title">Name<input id="title" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"></label>` : ''}
     ${about(p)}
     ${p.far ? '' : `<h2>Your route</h2>${choices(p)}`}
@@ -449,14 +442,13 @@ function single(p) {
 
 /* ---------- places page ---------- */
 const costOf = (d, extra) => { const ids = onDay(d).map(p => p.id); if (extra) ids.push(extra); return shortest(ids, ids.includes(S.start[d]) ? S.start[d] : null, S.loop && ids.length > 2).total; };
-const pairs = b => b.map((x, i) => i % 2 ? '' : `<div class="row"${i ? ' style="margin-top:8px"' : ''}>${x}${b[i + 1] || ''}</div>`).join(''); // buttons, two in a row
 function choices(p) {
-  const d = dayOf(p); if (d) { const b = [`<button class="alt" data-out="${p.id}">Remove from day ${d}</button>`, ...EACHDAY.filter(n => n !== d).map(n => `<button class="alt" data-in="${p.id}" data-to="${n}">Move to day ${n}</button>`)]; return pairs(b); }
-  const more = n => Math.max(0, costOf(n, p.id) - costOf(n)), all = EACHDAY.map(more), best = all.indexOf(Math.min(...all)), row = (n, v, top) => `<button class="${top ? 'go' : 'alt'}" data-in="${p.id}" data-to="${n}">Add to day ${n}<br>${v < 5 ? 'no extra walking' : '+' + km(v)}</button>`;
-  return pairs(all.map((v, i) => row(i + 1, v, i === best)));
+  const d = dayOf(p); if (d) return `<div class="row"><button class="alt" data-out="${p.id}">Remove from day ${d}</button>${`<button class="alt" data-in="${p.id}" data-to="${3 - d}">Move to day ${3 - d}</button>`}</div>`;
+  const more = n => Math.max(0, costOf(n, p.id) - costOf(n)), a = more(1), b = more(2), row = (n, v, top) => `<button class="${top ? 'go' : 'alt'}" data-in="${p.id}" data-to="${n}">Add to day ${n}<br>${v < 5 ? 'no extra walking' : '+' + km(v)}</button>`;
+  return `<div class="row">${row(1, a, a <= b)}${row(2, b, b < a)}</div>`;
 }
 function places() {
-  const free = PLACES.filter(p => !dayOf(p)), card = p => `<div class="card"><button class="stop ${isSeen(p.id) ? 'seen' : dayOf(p) ? '' : 'off'}" data-id="${p.id}"><i>${isSeen(p.id) ? '✓' : dayOf(p) ? 'D' + dayOf(p) : p.far ? '7km' : '+'}</i><span><b>${p.name}</b><small>${isSeen(p.id) ? 'Visited. ' : ''}${p.kind}${p.price ? ', ' + p.price : ''}</small></span></button>${p.far ? '<small class="note">Too far to walk, so it stays off the route.</small>' : choices(p)}</div>`;
+  const free = PLACES.filter(p => !dayOf(p)), card = p => `<div class="card"><button class="stop ${isSeen(p.id) ? 'seen' : dayOf(p) ? '' : 'off'}" data-id="${p.id}"><i>${isSeen(p.id) ? '✓' : dayOf(p) ? 'D' + dayOf(p) : p.far ? '8km' : '+'}</i><span><b>${p.name}</b><small>${isSeen(p.id) ? 'Visited. ' : ''}${p.kind}${p.price ? ', ' + p.price : ''}</small></span></button>${p.far ? '<small class="note">Too far to walk, so it stays off the route.</small>' : choices(p)}</div>`;
   const part = (t, l) => l.length ? `<h2>${t}</h2>${l.map(card).join('')}` : '';
   $('#head').innerHTML = `<h1>Places</h1><p>Choose what you want to see. The route updates itself.</p>`;
   $('#body').innerHTML = `<h2>Add your own</h2><form class="find" id="find"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Place name or Google Maps link" placeholder="Name or Google Maps link"><button class="go">Find</button></form><div id="found"></div>
@@ -464,7 +456,7 @@ function places() {
     ${together()}
     ${part('From your Google Maps list', PLACES.filter(p => p.list))}${part('Added by you', PLACES.filter(p => p.custom))}
     ${part('Not in your route', free.filter(p => !p.list && !p.custom))}
-    ${EACHDAY.map(n => part('Day ' + n, onDay(n).filter(p => !p.list && !p.custom))).join('')}
+    ${part('Day 1', onDay(1).filter(p => !p.list && !p.custom))}${part('Day 2', onDay(2).filter(p => !p.list && !p.custom))}
     <p class="note">The extra distance is how much longer that day's best route becomes. Places you add are saved on this phone, and shared when you walk together.</p>`;
 }
 function pick() { $('#head').innerHTML = `<h1>Tap the map</h1><p>Tap the exact spot. You can name it afterwards.</p><div class="row"><button class="alt" id="nopick">Cancel</button></div>`; $('#body').innerHTML = ''; }
@@ -477,7 +469,7 @@ async function measureFar(p) { // real walking distances to every other place
     S.far[p.id] = Object.fromEntries(all.map((x, i) => [x.id, r.distances[0][i + 1]]).filter(x => x[1] != null)); save(); } catch {}
 }
 async function create(name, spot) {
-  if (!inTown(spot)) return say('Outside the map', 'That place is too far from Barcelona for a walking route.');
+  if (!inTown(spot)) return say('Outside the map', 'That place is too far from Córdoba for a walking route.');
   const p = { id: 'c' + Date.now(), day: 0, custom: true, name: clean(name) || 'My place', kind: 'Your place', at: [+spot[0].toFixed(6), +spot[1].toFixed(6)], stay: 20 };
   await measureFar(p);
   PLACES.push(p); by[p.id] = p; S.custom.push(p); picking = null; save(); put('custom/' + p.id, entry(p)); note({ k: 'new', i: p.id, n: p.name }); view = 'places'; show(p.id);
@@ -493,7 +485,7 @@ async function find(text) {
   try {
     hits = await (await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&bounded=1&viewbox=' + [AREA[0][1], AREA[1][0], AREA[1][1], AREA[0][0]] + '&q=' + encodeURIComponent(text))).json();
     box.innerHTML = hits.length ? hits.map((h, i) => `<button class="stop off" data-hit="${i}"><i>+</i><span><b></b><small></small></span></button>`).join('') : '';
-    if (!hits.length) return note('Nothing found in Barcelona. Try the Catalan name, or tap the spot on the map.');
+    if (!hits.length) return note('Nothing found in Córdoba. Try the Spanish name, or tap the spot on the map.');
     box.querySelectorAll('.stop').forEach((b, i) => { const [a, ...r] = hits[i].display_name.split(', '); b.querySelector('b').textContent = hits[i].name || a; b.querySelector('small').textContent = r.slice(0, 2).join(', '); });
   } catch { note('Search did not work just now. Tap the spot on the map instead.'); }
 }
@@ -546,10 +538,10 @@ function receive() { // the shared trip wins, except for changes of ours that ar
   S.custom.filter(p => !ids.has(p.id)).forEach(p => { PLACES.splice(PLACES.indexOf(p), 1); delete by[p.id]; delete S.far[p.id]; if (open === p.id) open = null; if (walk) walk.ids = walk.ids.filter(i => i !== p.id); });
   S.custom = own.map(([id, c]) => { let p = by[id]; if (!p) { p = by[id] = { id, day: 0, custom: true, kind: kindOf(id), at: [+c.a, +c.b], stay: stayOf(id) }; PLACES.push(p); fresh.push(p); } p.name = clean(c.n) || 'My place'; return p; });
   S.seen = Object.keys(t.seen || {}).filter(i => by[i]); S.added = {}; S.skip = [];
-  for (const [i, d] of Object.entries(t.day || {})) if (by[i]) { if (d === 0) S.skip.push(i); else if (EACHDAY.includes(d) && d !== by[i].day) S.added[i] = d; }
+  for (const [i, d] of Object.entries(t.day || {})) if (by[i]) { if (d === 0) S.skip.push(i); else if ((d === 1 || d === 2) && d !== by[i].day) S.added[i] = d; }
   S.log = {}; for (const [i, e] of Object.entries(t.log || {})) if (LOGID.test(i) && e && e.t > 0 && /^(new|gone|day|seen|back|start)$/.test(e.k)) { const c = S.log[i] = { ...e, t: +e.t, n: clean(e.n) }; if (e.w) c.w = clean(e.w).slice(0, 20); if (e.z) c.z = clean(e.z); if (e.p && !parse(e.p)) delete c.p; if (e.k !== 'back' && e.k !== 'start' && !/^[a-z0-9]+$/.test(e.i)) delete S.log[i]; if (c.f != null) c.f = +c.f || 0; if (c.d != null) c.d = +c.d || 0; }
   const o = t.set || {}; if (/^\d{4}-\d\d-\d\d$/.test(o.date)) S.date = o.date; if (/^\d\d:\d\d$/.test(o.time)) S.time = o.time; if ('loop' in o) S.loop = !!o.loop;
-  for (const d of [...EACHDAY, ALL]) if (S.start[d] !== 'me' && (o['start' + d] === 'best' || by[o['start' + d]])) S.start[d] = o['start' + d];
+  for (const d of [1, 2, 3]) if (S.start[d] !== 'me' && (o['start' + d] === 'best' || by[o['start' + d]])) S.start[d] = o['start' + d];
   if (!hello && !Object.keys(S.log).length) begin0(); if (mine === pic()) return; save();
   const news = S.seen.filter(i => !before.has(i)), q = $('#here [data-mark]'); if (q && isSeen(q.dataset.mark)) $('#here').hidden = true;
   refresh(); if (hello && news.length) say(news.length === 1 ? by[news[0]].name : news.length + ' places', 'Marked as visited by someone in your group.');
@@ -571,7 +563,7 @@ async function host(u) { // first phone: put the current trip in the database
   u = u.trim().replace(/\/$/, ''); if (!HOST.test(u)) return say('That is not the right address', 'It starts with https:// and ends with firebasedatabase.app or firebaseio.com.');
   const c = [...crypto.getRandomValues(new Uint8Array(28))].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join('');
   const t = { made: Date.now(), seen: Object.fromEntries(S.seen.map(i => [i, true])), day: { ...S.added, ...Object.fromEntries(S.skip.map(i => [i, 0])) }, custom: Object.fromEntries(S.custom.map(p => [p.id, entry(p)])), log: S.log, set: { date: S.date, time: S.time, loop: S.loop } };
-  for (const d of [...EACHDAY, ALL]) if (S.start[d] !== 'me') t.set['start' + d] = S.start[d];
+  for (const d of [1, 2, 3]) if (S.start[d] !== 'me') t.set['start' + d] = S.start[d];
   say('Connecting', 'One moment…');
   try { const r = await fetch(`${u}/trips/${c}.json`, { method: 'PUT', body: JSON.stringify(t) }); if (!r.ok) return say('The database said no', 'Check that the rules were pasted exactly and published.'); }
   catch { return say('Could not reach the database', live ? 'Check the address and try again.' : 'This only works on the GitHub version, with a signal.'); }
@@ -592,7 +584,7 @@ async function accept() {
 }
 async function share() {
   const link = invite();
-  try { if (navigator.share) { await navigator.share({ title: 'Our Barcelona trip', url: link }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { if (navigator.share) { await navigator.share({ title: 'Our Córdoba trip', url: link }); return; } } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(link); say('Invite copied', 'Send it only to the people walking with you.'); }
   catch { $('#link').innerHTML = '<label class="name" for="copy">Copy this link<input id="copy" type="text" readonly></label>'; $('#copy').value = link; $('#copy').select(); }
 }
@@ -640,7 +632,7 @@ function goBack(id) {
   const e = S.log[id], o = parse(id === 'original' ? ORIGINAL : e?.p); if (!o) return; const keep = new Set(o.c.map(c => c[0]));
   S.custom.slice().filter(c => !keep.has(c.id)).forEach(c => dropOwn(c.id, true));
   for (const c of o.c) { const gone = Object.values(S.log).filter(x => x.k === 'gone' && x.i === c[0]).sort((a, b) => b.t - a.t)[0]; bringBack(c[0], c[1], c[2], c[3], 0, gone?.s); }
-  PLACES.forEach(p => setDay(p.id, [0, ...EACHDAY].includes(o.d[p.id]) ? o.d[p.id] : p.day, true));
+  PLACES.forEach(p => setDay(p.id, [0, 1, 2].includes(o.d[p.id]) ? o.d[p.id] : p.day, true));
   note({ k: 'back', z: id === 'original' ? 'the original route' : `${words(e)[1].toLowerCase()}${e.i ? ': ' + nameOf(e) : ''}` });
   open = null; draw(false); say('Back to that point', `${stopsIn(snap())} stops in your route now. Visited marks are unchanged.`);
 }
@@ -655,18 +647,18 @@ function history_() {
   $('#body').innerHTML = `<div class="tabs" role="group" aria-label="Show">${[['all', 'All'], ['new', 'Added'], ['seen', 'Visited'], ['gone', 'Removed']].map(([k, t]) => `<button data-only="${k}" aria-pressed="${only === k}">${t}</button>`).join('')}</div>
     ${rows.map(([id, e]) => { const [tag, text] = words(e), g = kind(e), isNow = e.p && !found && same(e.p) === cur; if (isNow) found = true;
       return `<div class="log"><i class="${g} ${e.k === 'seen' && !e.d ? 'un' : ''}">${g === 'seen' ? '✓' : g === 'gone' ? '−' : e.k === 'back' ? '↺' : e.k === 'start' ? '•' : '+'}</i><span><b>${e.i ? nameOf(e) : tag}</b><small>${text}</small><small>${e.p ? stopsIn(e.p) + ' stops, ' : ''}${when(e.t)}${e.w ? ', ' + e.w : ''}</small></span>${isNow ? '<em>Now</em>' : canUndo(e) ? `<button class="alt" data-undo="${id}">Undo</button>` : e.p && same(e.p) !== cur ? `<button class="alt" data-goto="${id}">Go back<br>to here</button>` : ''}</div>`; }).join('') || (all.length ? '<p class="note">Nothing of this kind yet.</p>' : '')}
-    ${only === 'all' ? `<div class="log"><i class="gone">•</i><span><b>Original route</b><small>The 26 stops the app came with</small></span>${same(ORIGINAL) === cur ? found ? '' : '<em>Now</em>' : '<button class="alt" data-goto="original">Go back<br>to here</button>'}</div>` : ''}
+    ${only === 'all' ? `<div class="log"><i class="gone">•</i><span><b>Original route</b><small>The 16 stops the app came with</small></span>${same(ORIGINAL) === cur ? found ? '' : '<em>Now</em>' : '<button class="alt" data-goto="original">Go back<br>to here</button>'}</div>` : ''}
     ${S.trip ? '<label class="name" for="who">Your name in the shared history (optional)<input id="who" type="text" maxlength="20" autocomplete="off" enterkeyhint="done"></label>' : ''}`;
   if (S.trip) $('#who').value = S.who || '';
 }
 
 /* ---------- food: every place to eat, filtered by what you want ---------- */
 const MEALS = [['all', 'All'], ['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['coffee', 'Coffee'], ['snack', 'Snack'], ['bar', 'Bar'], ['grocery', 'Grocery store']];
-const HINT = { breakfast: 'Coffee, small sandwiches, pastries and churros.', lunch: 'Kitchens usually serve from about 13:00 to 16:00.', dinner: 'Kitchens usually open again around 20:00.', coffee: 'Cafés and coffee shops.', snack: 'Ice cream, cakes, tea and churros.', bar: 'Drinks and tapas.', grocery: 'Many small shops close at midday and on Sundays.' };
+const HINT = { breakfast: 'Coffee, toast, pastries and churros.', lunch: 'Kitchens usually serve from about 13:00 to 16:00.', dinner: 'Kitchens usually open again around 20:00.', coffee: 'Cafés and coffee shops.', snack: 'Ice cream, cakes, tea and churros.', bar: 'Drinks and tapas.', grocery: 'Many small shops close at midday and on Sundays.' };
 let meal = 'all', localOnly = false, cost = new Set(), dish = '', foodText = '', foodMore = 30, pickedFood = null, paused = null;
 const foodCanvas = L.canvas({ padding: .4, tolerance: 9 }), known = f => DISH.filter(d => d[2].includes(f.name)).map(d => d[0]);
 const suits = f => (meal === 'all' || f.meals.includes(meal)) && (!localOnly || f.local) && (!cost.size || cost.has(f.price)) && (!dish || DISH.find(d => d[0] === dish)[2].includes(f.name)) && (!foodText || (f.name + ' ' + f.kind).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(foodText));
-const foodSearch = f => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.name + ', Barcelona, Spain')}`;
+const foodSearch = f => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.name + ', Córdoba, Spain')}`;
 const asPlace = f => by[f.id] || { id: f.id, day: 0, custom: true, name: clean(f.name), kind: f.kind, at: f.at, stay: stayOf(f.id) };
 function foodDots() {
   if (line.length) L.polyline(line, { color: C.route, weight: 4, opacity: .35, interactive: false }).addTo(over);
@@ -678,30 +670,42 @@ function foodDots() {
 }
 function pickFood(id) { if (walk || picking) return; open = null; pickedFood = id; $('#here').hidden = true; draw(false); $('#body').scrollTop = 0; move('mid'); const z = Math.max(map.getZoom(), 17.5), c = map.project(foodOf[id].at, z).add([0, map.getSize().y * .22]); map.setView(map.unproject(c, z), z); }
 const slid = {}; function keepSlide() { document.querySelectorAll('.slide').forEach(e => { e.scrollLeft = slid[e.id] || 0; e.onscroll = () => slid[e.id] = e.scrollLeft; }); }
+// about the city and its region, from info.js
+const pairs = l => `<dl class="fare">${l.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+function infoPage() {
+  const i = INFO; $('#head').innerHTML = `<h1>${i.title}</h1>`;
+  $('#body').innerHTML = `<div class="info">${i.intro.map(t => `<p>${t}</p>`).join('')}
+    <h2>At a glance</h2>${pairs(i.facts)}
+    <h2>A short history</h2>${i.history.map(([a, b]) => `<p><b>${a}</b><br><span>${b}</span></p>`).join('')}
+    <h2>${i.regionTitle}</h2>${i.region.map(t => `<p>${t}</p>`).join('')}
+    <h2>When you visit</h2><ul class="food-list">${i.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+    <h2>Typical food here</h2><p>${i.food}</p>
+    ${(S.lang || 'en') === i.speak ? '' : `<h2>Useful words</h2>${pairs(i.words)}`}</div>`;
+}
 function foodPage() {
   if (pickedFood) return foodCard(foodOf[pickedFood]);
   $('#head').innerHTML = `<h1>Food</h1><p id="fcount"></p><div class="chips slide" id="ch1" role="group" aria-label="What do you want">${MEALS.map(([k, t]) => `<button data-meal="${k}" aria-pressed="${meal === k}">${t}</button>`).join('')}</div><div class="chips slide" id="ch2" role="group" aria-label="Price">${[1, 2, 3].map(n => `<button data-cost="${n}" aria-pressed="${cost.has(n)}">${EURO[n]} <span>${PRICE[n]}</span></button>`).join('')}<button data-local="1" aria-pressed="${localOnly}">★ Local food</button></div>`; keepSlide();
   $('#body').innerHTML = `${paused ? '<div class="row" style="margin-top:14px"><button class="go" id="goon">Back to my walk</button></div>' : ''}
     <label class="name" for="fq">Search by name or type, such as pizza<input id="fq" type="search" autocomplete="off" enterkeyhint="search"></label>
     ${HINT[meal] ? `<p class="note">${HINT[meal]}</p>` : ''}${dish ? `<p class="save" style="margin-top:14px">Showing places food guides name for <b>${dish}</b>. <button class="link" data-dish="" style="padding:0">Show all</button></p>` : ''}
-    ${meal === 'grocery' ? '' : `<details class="typ" ${meal === 'all' && !cost.size ? '' : 'open'}><summary>Typical prices in Barcelona</summary>${fare({ breakfast: ['coffee', 'breakfast'], lunch: ['lunch', 'quick', 'beer'], dinner: ['dinner', 'quick', 'beer'], coffee: ['coffee', 'breakfast'], snack: ['snack', 'coffee'], bar: ['beer'] }[meal] || Object.keys(FARE))}${cost.size || meal === 'all' ? `<p class="note">The middle price for one person, December 2026.</p><p class="note">Cheap is at least 20% below the typical price for that kind of food, expensive at least 25% above. A place we could not check gets the typical price of its kind.</p>` : ''}</details>`}
+    ${meal !== 'all' || dish || cost.size || localOnly ? '' : `<p class="note taste"><b>Typical food here</b><br><span>${INFO.food}</span> <button class="link" id="dishes">See all typical dishes</button></p>`}
+    ${meal === 'grocery' ? '' : `<p class="note">Price levels compare each place with the typical (median) price in this city.</p><details class="typ" ${meal === 'all' && !cost.size ? '' : 'open'}><summary>Typical prices in Córdoba</summary>${fare({ breakfast: ['coffee', 'breakfast'], lunch: ['lunch', 'quick', 'beer'], dinner: ['dinner', 'quick', 'beer'], coffee: ['coffee', 'breakfast'], snack: ['snack', 'coffee'], bar: ['beer'] }[meal] || Object.keys(FARE))}${cost.size || meal === 'all' ? `<p class="note">The middle price for one person, December 2026.</p><p class="note">Cheap is at least 20% below the typical price for that kind of food, expensive at least 25% above. A place we could not check gets the typical price of its kind.</p>` : ''}</details>`}
     <div id="flist"></div>
-    <h2>Typical dishes</h2>${DISH.map(d => `<button class="stop" data-dish="${d[0]}"><i style="background:var(--star)">★</i><span><b>${d[0]}</b><small>${d[1]}</small></span></button>`).join('')}
-    <p class="note">Dots: red restaurants, brown cafés, pink sweets, purple bars, green shops. Big dots are local food. Places come from the city register of Barcelona (2024, CC BY 4.0), so one may have closed or be missing. Breakfast, lunch and dinner are worked out from the type of place, so check the opening hours on Google.</p>`;
+    <h2 id="dishlist">Typical dishes</h2>${DISH.map(d => `<button class="stop" data-dish="${d[0]}"><i style="background:var(--star)">★</i><span><b>${d[0]}</b><small>${d[1]}</small></span></button>`).join('')}
+    <p class="note">Dots: red restaurants, brown cafés, pink sweets, purple bars, green shops. Big dots are local food. Places come from OpenStreetMap, so one may have closed or be missing. Breakfast, lunch and dinner are worked out from the type of place, so check the opening hours on Google.</p>`;
   $('#fq').value = foodText; foodList();
 }
 function foodList() {
-  const from = me || by.catedral.at, all = FOODS.filter(suits).map(f => [metres(from, f.at) * 1.3, f]).sort((a, b) => a[0] - b[0]);
-  $('#fcount').textContent = `${all.length} ${all.length === 1 ? 'place' : 'places'}, nearest to ${me ? 'you' : 'the cathedral'} first`;
+  const from = me || by.mezquita.at, all = FOODS.filter(suits).map(f => [metres(from, f.at) * 1.3, f]).sort((a, b) => a[0] - b[0]);
+  $('#fcount').textContent = `${all.length} ${all.length === 1 ? 'place' : 'places'}, nearest to ${me ? 'you' : 'the Mezquita'} first`;
   $('#flist').innerHTML = all.slice(0, foodMore).map(([d, f]) => { const p = by[f.id], day = p && dayOf(p); return `<div class="gorow"><button class="stop ${isSeen(f.id) ? 'seen' : ''}" data-food="${f.id}"><i style="background:${isSeen(f.id) ? '' : C.tint[f.type]}">${isSeen(f.id) ? '✓' : f.local ? '★' : ''}</i><span><b>${f.name}</b><small>${f.kind}${f.price ? ', ' + EURO[f.price] : ''}${known(f).length ? '. Try ' + known(f)[0].toLowerCase() : ''}</small>${day ? `<small class="bad" style="color:var(--blue)!important">In day ${day}</small>` : ''}<small>${km(d)}, ${pace(d)} min walk</small></span></button><button class="go" data-gonow="${f.id}" aria-label="${T('Go to')} ${f.name}">Go</button></div>`; }).join('') + (all.length > foodMore ? '<button class="link" id="fmore">Show more</button>' : '') || `<p class="note">${cost.size && !cost.has(2) ? 'No checked place has this price. Choose Medium too.' : 'Nothing matches. Try another filter.'}</p>`;
 }
 function foodCard(f) {
   const own = by[f.id], p = asPlace(f), k = known(f); if (!own) by[f.id] = p; const buttons = choices(p); if (!own) delete by[f.id];
   $('#head').innerHTML = `<button class="link" id="fback" style="padding:0">‹ ${view === 'go' ? 'Go to' : 'All food'}</button><h1>${f.name}</h1><p>${f.kind}${me ? `, ${km(metres(me, f.at) * 1.3)} from you` : ''}</p>
     <div class="row"><button class="go" data-gonow="${f.id}">Go there now</button><a class="alt" href="${foodSearch(f)}" target="_blank" rel="noopener">Hours and reviews</a></div>`;
-  $('#body').innerHTML = `<div id="one">${f.price ? `<dl><dt>Price</dt><dd>${EURO[f.price]} <span>${PRICE[f.price]}</span>${f.sure ? ` · <span>About ${money(f.each)} each</span><br><span>${EACH[f.price]}</span>` : ''}</dd><dt>Typical</dt><dd><span>${FARE[f.kindOf]}</span> ${money(TYPICAL[f.kindOf])}</dd></dl>${f.sure ? '' : '<p class="note">We could not check the price of this place, so it gets the typical price of its kind.</p>'}` : ''}${k.length ? `<p><b>Known for.</b> ${k.join(', ')}.</p>` : f.local ? '<p>Local Catalan cooking.</p>' : ''}<p class="note">Go there now draws the walking path from where you are${paused ? ', then your walk carries on' : ''}. Or put it in a day, and the route is worked out again around it.</p>
+  $('#body').innerHTML = `<div id="one">${f.price ? `<dl><dt>Price</dt><dd>${EURO[f.price]} <span>${PRICE[f.price]}</span>${f.sure ? ` · <span>About ${money(f.each)} each</span><br><span>${EACH[f.price]}</span>` : ''}</dd><dt>Typical</dt><dd><span>${FARE[f.kindOf]}</span> ${money(TYPICAL[f.kindOf])}</dd></dl>${f.sure ? '' : '<p class="note">We could not check the price of this place, so it gets the typical price of its kind.</p>'}` : ''}${k.length ? `<p><b>Known for.</b> ${k.join(', ')}.</p>` : f.local ? '<p>Local Cordoban cooking.</p>' : ''}<p class="note">Go there now draws the walking path from where you are${paused ? ', then your walk carries on' : ''}. Or put it in a day, and the route is worked out again around it.</p>
     <h2>Your route</h2>${buttons}${own ? `<div class="row">${markButton(f.id)}</div>` : ''}
-    <a class="alt" style="margin-top:8px" href="${transit(f.at)}" target="_blank" rel="noopener">🚇 By metro, bus or train</a>
     <a class="alt" style="margin-top:8px" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${f.at[0]}%2C${f.at[1]}" target="_blank" rel="noopener">Look around in Street View</a></div>`;
 }
 function ensure(id) { // a food place becomes one of your places the first time you use it
@@ -709,11 +713,11 @@ function ensure(id) { // a food place becomes one of your places the first time 
 }
 async function addFood(id, to) {
   const p = ensure(id); if (p && live) await Promise.race([measureFar(p), new Promise(r => setTimeout(r, 3000))]);
-  setDay(id, to); if (S.day < ALL) S.day = to; save(); draw(false); say(`${by[id].name} is in day ${to}`, `New shortest route: ${km(costOf(to))} with ${onDay(to).length} stops.`);
+  setDay(id, to); if (S.day < 3) S.day = to; save(); draw(false); say(`${by[id].name} is in day ${to}`, `New shortest route: ${km(costOf(to))} with ${onDay(to).length} stops.`);
 }
 let goKind = 'all', goText = '', goMore = 30;
 const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-const GOES = [['all', 'All'], ['sight', 'Sights'], ...EACHDAY.map(n => ['' + n, 'Day ' + n]), ['food', 'Food'], ['coffee', 'Coffee'], ['shop', 'Shops']];
+const GOES = [['all', 'All'], ['sight', 'Sights'], ['1', 'Day 1'], ['2', 'Day 2'], ['food', 'Food'], ['coffee', 'Coffee'], ['shop', 'Shops']];
 const goFits = p => { const f = foodOf[p.id]; return (goKind === 'all' || (goKind === 'sight' ? !f : goKind === 'food' ? f && f.type !== 'grocery' : goKind === 'coffee' ? f?.meals.includes('coffee') : goKind === 'shop' ? f?.type === 'grocery' : dayOf(p) === +goKind)) && (!goText || plain(p.name + ' ' + p.kind).includes(goText)); };
 const goAll = () => [...PLACES.filter(p => !p.far), ...FOODS.filter(f => !by[f.id])].filter(goFits);
 function goPage() { // walk to one single place, whatever day it is in
@@ -722,8 +726,8 @@ function goPage() { // walk to one single place, whatever day it is in
   $('#gq').value = goText; goList();
 }
 function goList() {
-  const from = me || by.catedral.at, all = goAll().map(p => [metres(from, p.at) * 1.3, p]).sort((a, b) => a[0] - b[0]);
-  $('#gcount').textContent = `${all.length} ${all.length === 1 ? 'place' : 'places'}, nearest to ${me ? 'you' : 'the cathedral'} first`;
+  const from = me || by.mezquita.at, all = goAll().map(p => [metres(from, p.at) * 1.3, p]).sort((a, b) => a[0] - b[0]);
+  $('#gcount').textContent = `${all.length} ${all.length === 1 ? 'place' : 'places'}, nearest to ${me ? 'you' : 'the Mezquita'} first`;
   $('#glist').innerHTML = all.slice(0, goMore).map(([d, p]) => { const f = foodOf[p.id], seen = isSeen(p.id); return `<div class="gorow"><button class="stop ${seen ? 'seen' : ''}" ${by[p.id] ? `data-id="${p.id}"` : `data-food="${p.id}"`}><i ${f && !seen ? `style="background:${C.tint[f.type]}"` : ''}>${seen ? '✓' : f ? f.local ? '★' : '' : dayOf(p) ? 'D' + dayOf(p) : '•'}</i><span><b>${p.name}</b><small>${p.kind}</small><small>${km(d)}, ${pace(d)} min walk</small></span></button><button class="go" data-gonow="${p.id}" aria-label="${T('Go to')} ${p.name}">Go</button></div>`; }).join('') + (all.length > goMore ? '<button class="link" id="gmore">Show more</button>' : '') || '<p class="note">Nothing matches. Try another filter.</p>';
 }
 function goDots() { if (goKind === 'food' || goKind === 'coffee' || goKind === 'shop' || goText) goAll().filter(p => foodOf[p.id] && !by[p.id] && p.id !== pickedFood).forEach(f => L.circleMarker(f.at, { renderer: foodCanvas, radius: f.local ? 8 : 6, color: C.edge, weight: 2, fillColor: C.tint[f.type], fillOpacity: 1, bubblingMouseEvents: false }).on('click', () => pickFood(f.id)).addTo(over));
@@ -885,7 +889,7 @@ function locate(follow) {
   if (!navigator.geolocation) return no(1);
   watch = navigator.geolocation.watchPosition(g => {
     const here = [g.coords.latitude, g.coords.longitude], inside = inTown(here);
-    if (!inside) { if (first) { first = false; say('You are not in Barcelona yet', 'Your position will appear once you reach the city.'); if (walk) { walk = null; stopGuide(); draw(false); } } return; }
+    if (!inside) { if (first) { first = false; say('You are not in Córdoba yet', 'Your position will appear once you reach the city.'); if (walk) { walk = null; stopGuide(); draw(false); } } return; }
     if (Date.now() - compassAt > 3000 && g.coords.speed > .7 && g.coords.heading >= 0) face(g.coords.heading, .6);
     place(here, walk || turning); if (first) { centre(17.5); first = false; if (wantTurn) { wantTurn = false; setTurn(true); } if (S.start[S.day] === 'me') draw(false); else render(); }
     if (walk) progress(g.coords.accuracy);
@@ -893,14 +897,14 @@ function locate(follow) {
   render();
 }
 
-/* ---------- audio guides: the Sagrada Família in 10 stops, and one part for each place with a story ---------- */
+/* ---------- audio guides: the Mezquita in 11 stops, and one part for each place with a story ---------- */
 let Q = typeof GUIDE === 'undefined' ? null : GUIDE; // the guide that is open
-const partOf = id => typeof GUIDE2 === 'undefined' ? -1 : GUIDE2.ids.indexOf(id), hasAudio = id => id === 'sagrada' ? typeof GUIDE !== 'undefined' : partOf(id) >= 0;
+const partOf = id => typeof GUIDE2 === 'undefined' ? -1 : GUIDE2.ids.indexOf(id), hasAudio = id => id === 'mezquita' ? typeof GUIDE !== 'undefined' : partOf(id) >= 0;
 const player = new Audio(); player.preload = 'auto'; player.setAttribute('playsinline', '');
 const tour_ = { lang: null, n: 0, ready: false, end: 0, url: null }, mmss = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-const gl = () => S.gl || (S.lang === 'es' || S.lang === 'ca' ? 'es' : 'en'), G = k => Q.words[gl()][k];
+const gl = () => S.gl || (S.lang === 'es' ? 'es' : 'en'), G = k => Q.words[gl()][k];
 const seekTo = t => { if (player.readyState >= 1) { player.currentTime = t; tour_.seek = null; } else tour_.seek = t; };
-const audioBox = async () => { try { return await caches.open('barcelona-audio'); } catch { return null; } };
+const audioBox = async () => { try { return await caches.open('cordoba-audio'); } catch { return null; } };
 const keepAudio = async f => { const box = await audioBox(); if (!box) return false; if (await box.match(f)) return true; const r = await fetch(f); if (!r.ok) return false; await box.put(f, r); return true; };
 async function fetchTour() { // from the phone if it was saved, otherwise it plays straight from the web and is saved meanwhile
   const file = Q.file[gl()]; if (tour_.lang === file && !tour_.fail) return; tour_.lang = file; tour_.ready = tour_.fail = false; tour_.end = 0; player.pause(); gState();
@@ -920,7 +924,7 @@ function gPage() {
   $('#tour').lang = gl();
   $('#tour').innerHTML = `<div id="gscroll"><header><h1 id="gt">${G('title')}</h1><button class="alt" data-gx="1">${G('close')}</button></header><p class="note" style="margin-top:0">${G('intro')}</p>
     <div class="chips" role="group" aria-label="Language"><button data-gl="en" lang="en" aria-pressed="${gl() === 'en'}">English</button><button data-gl="es" lang="es" aria-pressed="${gl() === 'es'}">Español</button></div>${S.lang && !/^(en|es)$/.test(S.lang) ? `<p class="note" lang="${TX?.html}">${T('The audio is in English and Spanish.')}</p>` : ''}
-    <svg id="plan" viewBox="-2 -9 130 190" role="img" aria-label="${G('plan')}"><g stroke="var(--dim)" stroke-width=".8" fill="var(--soft)"><path d="M41 142V80H24V48H41V34a22 22 0 0 1 44 0V48h17V80H85v62Z"/><path d="M54 142V40a9 9 0 0 1 18 0V142M41 64H85" fill="none" stroke-dasharray="2 2"/><path d="M102 50h7v28h-7zM17 50h7v28h-7zM41 142h44v8H41z" fill="var(--line)"/><path d="M8 122q4-4 8 0t8 0v14q-4 4-8 0t-8 0z"/><circle cx="63" cy="64" r="8" fill="var(--line)"/></g>${label(112, 44, G('nat'))}${label(14, 44, G('pas'))}${label(63, 172, G('glo'))}${label(63, 5, G('aps'))}${dots}</svg>
+    <svg id="plan" viewBox="-2 -9 130 190" role="img" aria-label="${G('plan')}"><g stroke="var(--dim)" stroke-width=".8" fill="var(--soft)"><path d="M0 0h126v60H0z" fill="none"/><path d="M0 60h78v37H0zM0 97h78v26H0zM0 123h78v47H0zM78 60h48v110H78z"/><path d="M48 97h52v22H48z" fill="var(--line)"/><path d="M35 170h8v5h-8z" fill="var(--fill)"/><path d="M48 170h16v7H48z"/><path d="M45-6h10V4H45z" fill="var(--line)"/></g>${label(98, 14, G('court'))}${label(66, -3, '').replace('></', '>' + G('tower') + '</')}${label(20, 80, '785')}${label(20, 112, '833')}${label(20, 146, '962')}${label(102, 128, '987')}${label(39, 180.5, 'Mihrab')}${dots}</svg>
     <p class="note" style="text-align:center;margin-top:0">${G('plan')}</p>
     ${Q.stops.map((s, i) => { const [t, w, x] = s[gl()], [a, b] = span_(i), now = i === tour_.n; return `<div class="gs ${now ? 'now' : ''}"><button data-gs="${i}" ${now ? 'aria-current="true"' : ''}><i>${i + 1}</i><span><b>${t}</b><small>${w}</small></span><time>${mmss(b - a)}</time></button>${now ? x.map(p => `<p>${p}</p>`).join('') : ''}</div>`; }).join('')}</div>
     <div id="gplay"><p></p><input type="range" min="0" step="1" aria-label="${G('pos')}"><div><button data-gb="1" aria-label="${G('back15')}">−15 s</button><button data-gp="1">${G('prev')}</button><button id="gpp"></button><button data-gn="1">${G('next')}</button></div></div>`;
@@ -930,7 +934,7 @@ function gPlaces() {
   const keep = $('#gscroll')?.scrollTop || 0; $('#tour').lang = gl();
   $('#tour').innerHTML = `<div id="gscroll"><header><h1 id="gt">${G('title')}</h1><button class="alt" data-gx="1">${G('close')}</button></header><p class="note" style="margin-top:0">${G('intro')}</p>
     <div class="chips" role="group" aria-label="Language"><button data-gl="en" lang="en" aria-pressed="${gl() === 'en'}">English</button><button data-gl="es" lang="es" aria-pressed="${gl() === 'es'}">Español</button></div>${S.lang && !/^(en|es)$/.test(S.lang) ? `<p class="note" lang="${TX?.html}">${T('The audio is in English and Spanish.')}</p>` : ''}
-    <div style="margin-top:14px">${typeof GUIDE === 'undefined' ? '' : `<div class="gs"><button data-tour="sagrada"><i>♪</i><span><b>Sagrada Família</b><small>${G('mez')}</small></span><time>›</time></button></div>`}${Q.stops.map((s, i) => { const [t, x] = s[gl()], [a, b] = span_(i), now = i === tour_.n; return `<div class="gs ${now ? 'now' : ''}"><button data-gs="${i}" ${now ? 'aria-current="true"' : ''}><i>♪</i><span><b>${t}</b></span><time>${mmss(b - a)}</time></button>${now ? x.map(p => `<p>${p}</p>`).join('') : ''}</div>`; }).join('')}</div></div>
+    <div style="margin-top:14px">${typeof GUIDE === 'undefined' ? '' : `<div class="gs"><button data-tour="mezquita"><i>♪</i><span><b>Mezquita-Catedral</b><small>${G('mez')}</small></span><time>›</time></button></div>`}${Q.stops.map((s, i) => { const [t, x] = s[gl()], [a, b] = span_(i), now = i === tour_.n; return `<div class="gs ${now ? 'now' : ''}"><button data-gs="${i}" ${now ? 'aria-current="true"' : ''}><i>♪</i><span><b>${t}</b></span><time>${mmss(b - a)}</time></button>${now ? x.map(p => `<p>${p}</p>`).join('') : ''}</div>`; }).join('')}</div></div>
     <div id="gplay"><p></p><input type="range" min="0" step="1" aria-label="${G('pos')}"><div><button data-gb="1" aria-label="${G('back15')}">−15 s</button><button data-gp="1">${G('prev')}</button><button id="gpp"></button><button data-gn="1">${G('next')}</button></div></div>`;
   $('#gscroll').scrollTop = keep; gState();
 }
@@ -938,7 +942,7 @@ function gState() {
   const b = $('#gpp'); if (!b) return; const [a, z] = span_(tour_.n), r = $('#gplay input'), at = tour_.ready && tour_.seek == null ? Math.max(0, Math.min(z - a, player.currentTime - a)) : 0;
   b.textContent = tour_.fail ? G('again') : !tour_.ready ? G('load') : player.paused ? '▶ ' + G('play') : player.readyState < 3 ? G('load') : '❚❚ ' + G('pause'); b.disabled = !tour_.ready && !tour_.fail; r.disabled = !tour_.ready;
   r.max = Math.round(z - a); if (document.activeElement !== r || !r.matches(':active')) r.value = Math.round(at); $('#gplay p').textContent = tour_.fail ? G('fail') : `${mmss(at)} / ${mmss(z - a)}  ${Q.ids ? '' : tour_.n + 1 + '. '}${Q.stops[tour_.n][gl()][0]}`;
-  if ('mediaSession' in navigator && !player.paused) { navigator.mediaSession.metadata = new MediaMetadata({ title: `${Q.ids ? '' : tour_.n + 1 + '. '}${Q.stops[tour_.n][gl()][0]}`, artist: 'Barcelona', artwork: [{ src: 'icon.png' }] }); }
+  if ('mediaSession' in navigator && !player.paused) { navigator.mediaSession.metadata = new MediaMetadata({ title: `${Q.ids ? '' : tour_.n + 1 + '. '}${Q.stops[tour_.n][gl()][0]}`, artist: 'Córdoba', artwork: [{ src: 'icon.png' }] }); }
 }
 player.ontimeupdate = () => { if (!player.paused && !tour_.end && tour_.seek == null && player.currentTime >= span_(tour_.n)[1]) { player.pause(); tour_.end = 1; mini(); if (Q.ids) { player.currentTime = span_(tour_.n)[0]; tour_.end = 0; } else if (tour_.n < Q.stops.length - 1) { tour_.n++; player.currentTime = span_(tour_.n)[0]; tour_.end = 0; $('#tour').hidden || gPage(); } } gState(); }; // stops after each part, so you can walk on
 player.onplay = player.onpause = () => { gState(); mini(true); };
@@ -948,7 +952,7 @@ $('#mini').onclick = () => player.paused ? player.play().catch(() => {}) : playe
 if ('mediaSession' in navigator) for (const [k, f] of [['play', () => player.play()], ['pause', () => player.pause()], ['previoustrack', () => toStop(tour_.n - 1, true)], ['nexttrack', () => toStop(tour_.n + 1, true)], ['seekbackward', () => skip(-15)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
 const skip = d => { if (tour_.ready) seekTo(Math.max(span_(tour_.n)[0], player.currentTime + d)); gState(); };
 function openTour(id) {
-  const set = id === 'sagrada' ? GUIDE : GUIDE2, n = set.ids ? id === 'all' ? set === Q ? tour_.n : 0 : partOf(id) : set === Q ? tour_.n : 0;
+  const set = id === 'mezquita' ? GUIDE : GUIDE2, n = set.ids ? id === 'all' ? set === Q ? tour_.n : 0 : partOf(id) : set === Q ? tour_.n : 0;
   if (set !== Q || n !== tour_.n) { Q = set; tour_.n = n; tour_.end = 0; if (tour_.lang === Q.file[gl()] && tour_.ready) { player.pause(); seekTo(span_(n)[0]); } }
   gPage(); $('#tour').hidden = false; $('#gscroll').scrollTop = 0; fetchTour(); mini();
   if (set.ids && id !== 'all') document.querySelector('.gs.now')?.scrollIntoView({ block: 'start' }); $('#tour [data-gx]').focus({ preventScroll: true });
@@ -971,10 +975,10 @@ const picture = k => { const one = (k, x) => { const [ground, road, bar, route, 
 function settings() {
   const now = LOOKS[S.look] || S.look === 'auto' ? S.look : 'original', box = $('#settings');
   box.innerHTML = `<header><h1 id="sett">Settings</h1><button class="alt" id="shut">Close</button></header><p class="note" style="margin-top:0">Only for this phone. Nobody else sees these changes.</p>
-    <h2>Theme</h2><div class="pickone" role="group" aria-label="Theme">${[['light', 'Light', 'Gaudí arches'], ['dark', 'Dark', 'Lantern night'], ['auto', 'Automatic', 'Follows the light or dark mode of your phone'], ['original', 'Original', 'The first look, blue and white']].map(([k, a, b]) => `<button data-look="${k}" aria-pressed="${now === k}">${picture(k)}<b>${a}</b><small>${b}</small></button>`).join('')}</div>
-    <p class="note">Every theme uses the live map, and the saved map of Barcelona when there is no signal.</p>
+    <h2>Theme</h2><div class="pickone" role="group" aria-label="Theme">${[['light', 'Light', 'Mezquita arches'], ['dark', 'Dark', 'Lantern night'], ['auto', 'Automatic', 'Follows the light or dark mode of your phone'], ['original', 'Original', 'The first look, blue and white']].map(([k, a, b]) => `<button data-look="${k}" aria-pressed="${now === k}">${picture(k)}<b>${a}</b><small>${b}</small></button>`).join('')}</div>
+    <p class="note">Every theme uses the live map, and the saved map of Córdoba when there is no signal.</p>
     <h2>Language</h2><div class="pickone" role="group" aria-label="Language">${Object.entries(LANG).map(([k, a]) => `<button class="word" data-lang="${k}" lang="${k}" aria-pressed="${(TX ? S.lang : 'en') === k}" ${walk ? 'disabled' : ''}><b>${a}</b></button>`).join('')}</div>${walk ? '<p class="note">Tap Stop first, then change the language.</p>' : ''}`;
-  if (typeof GUIDE2 !== 'undefined') { const d = document.createElement('div'); d.innerHTML = `<h2>Audio guides</h2><button class="alt" id="keep" style="width:100%">Save for use without signal</button><p class="note">About 5 MB in one language. Best on Wi-Fi.</p>`; box.append(d); (async () => { const x = await audioBox(), f = [GUIDE.file[gl()], GUIDE2.file[gl()]]; if (x && (await Promise.all(f.map(n => x.match(n)))).every(Boolean) && $('#keep')) { $('#keep').textContent = T('Saved on this phone ✓'); $('#keep').disabled = true; } })(); }
+  if (typeof GUIDE2 !== 'undefined') { const d = document.createElement('div'); d.innerHTML = `<h2>Audio guides</h2><button class="alt" id="keep" style="width:100%">Save for use without signal</button><p class="note">About 10 MB in one language. Best on Wi-Fi.</p>`; box.append(d); (async () => { const x = await audioBox(), f = [GUIDE.file[gl()], GUIDE2.file[gl()]]; if (x && (await Promise.all(f.map(n => x.match(n)))).every(Boolean) && $('#keep')) { $('#keep').textContent = T('Saved on this phone ✓'); $('#keep').disabled = true; } })(); }
   translate(box);
 }
 async function saveAll(b) { b.disabled = true; b.textContent = T('Saving…'); let ok = true; for (const f of [GUIDE.file[gl()], GUIDE2.file[gl()]]) try { ok = await keepAudio(f) && ok; } catch { ok = false; } b.textContent = T(ok ? 'Saved on this phone ✓' : 'It did not work. Try again'); b.disabled = ok; }
@@ -995,8 +999,8 @@ $('#settings').onclick = e => {
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#settings').hidden) shut(); });
 
 /* ---------- controls ---------- */
-document.querySelector('.top').onclick = e => { const b = e.target.closest('button'); if (!b) return; const to = b.dataset.day; paused = to === 'f' ? walk && !walk.demo ? walk.ids.slice(walk.next).filter(i => !isSeen(i)) : paused : null; if (paused && !paused.length) paused = null; if (walk) finish(); pickedFood = null; open = null; picking = null; $('#body').scrollTop = 0; if (to === 'f') { if (turning) setTurn(false); view = 'food'; foodMore = 30; draw(false); move('mid'); const at0 = me || [41.3825, 2.1745], z = Math.max(16, Math.min(17, map.getZoom())); map.setView(map.unproject(map.project(at0, z).add([0, map.getSize().y * .2]), z), z, { animate: false }); return; }
-  if (to === '0' || to === 'h' || to === 'g') { view = { h: 'history', g: 'go' }[to] || 'places'; goMore = 30; draw(false); move('mid'); return; } view = 'route'; S.day = +b.dataset.day; save(); if (at === 'top') move('mid'); draw(); };
+document.querySelector('.top').onclick = e => { const b = e.target.closest('button'); if (!b) return; const to = b.dataset.day; paused = to === 'f' ? walk && !walk.demo ? walk.ids.slice(walk.next).filter(i => !isSeen(i)) : paused : null; if (paused && !paused.length) paused = null; if (walk) finish(); pickedFood = null; open = null; picking = null; $('#body').scrollTop = 0; if (to === 'f') { if (turning) setTurn(false); view = 'food'; foodMore = 30; draw(false); move('mid'); const at0 = me || [37.8805, -4.7792], z = Math.max(16, Math.min(17, map.getZoom())); map.setView(map.unproject(map.project(at0, z).add([0, map.getSize().y * .2]), z), z, { animate: false }); return; }
+  if (to === '0' || to === 'h' || to === 'g' || to === 'i') { view = { h: 'history', g: 'go', i: 'info' }[to] || 'places'; goMore = 30; draw(false); move('mid'); return; } view = 'route'; S.day = +b.dataset.day; save(); if (at === 'top') move('mid'); draw(); };
 $('#loc').onclick = () => { if (walk?.demo) finish(); locate(true); }; $('#plus').onclick = () => { if (walk) return say('You are on a walk', 'Tap Stop first, then add the place.'); picking = true; open = null; $('#here').hidden = true; render(); move('low'); };
 $('#fit').onclick = () => { move('low'); whole(); };
 sheet.addEventListener('click', e => {
@@ -1013,10 +1017,11 @@ sheet.addEventListener('click', e => {
   else if (b.id === 'fmore') { foodMore += 40; foodList(); }
   else if (b.id === 'goon') begin(false, paused);
   else if (b.id === 'eat') $('#t6').click();
+  else if (b.id === 'dishes') $('#body').scrollTop += $('#dishlist').getBoundingClientRect().top - $('#body').getBoundingClientRect().top;
   else if (b.dataset.gokind) { goKind = b.dataset.gokind; goMore = 30; $('#body').scrollTop = 0; draw(false); }
   else if (b.id === 'gmore') { goMore += 40; goList(); }
   else if (b.dataset.in && (view === 'food' || pickedFood)) addFood(b.dataset.in, +b.dataset.to);
-  else if (b.dataset.in) { const i = b.dataset.in, to = +b.dataset.to; setDay(i, to); if (S.day < ALL) S.day = to; save(); draw(false); say(`${by[i].name} is in day ${to}`, `New shortest route: ${km(costOf(to))} with ${onDay(to).length} stops.`); }
+  else if (b.dataset.in) { const i = b.dataset.in, to = +b.dataset.to; setDay(i, to); if (S.day < 3) S.day = to; save(); draw(false); say(`${by[i].name} is in day ${to}`, `New shortest route: ${km(costOf(to))} with ${onDay(to).length} stops.`); }
   else if (b.dataset.out) { const i = b.dataset.out; setDay(i, 0); draw(false); say(`${by[i].name} is out`, 'The route has been worked out again without it.'); }
   else if (b.dataset.forget) { const n = by[b.dataset.forget].name; dropOwn(b.dataset.forget); draw(false); say(n + ' is deleted', 'You can bring it back in History.'); }
   else if (b.dataset.undo) undo(b.dataset.undo); else if (b.dataset.only) { only = b.dataset.only; render(); } else if (b.dataset.goto) goBack(b.dataset.goto);
