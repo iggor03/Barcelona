@@ -64,7 +64,7 @@ The gear button opens Settings: theme (Light, Dark, Automatic or Original) and l
 - `es.js`, `de.js`, `ru.js`, `zh.js`, `ca.js`: texts in the other languages
 - `guide.js` and the `.m4a` files: audio guides in English and Spanish
 - `info.js`: the Info tab about the city and region
-- `themes.js` and the `plain-` and `night-` pictures: the saved maps of the two themes
+- `themes.js`: paints the map for the Light and Dark themes
 - `index.html`: the app
 
 Map data © OpenStreetMap contributors (openstreetmap.org/copyright). Places to eat: Cens de locals en planta baixa 2024, Ajuntament de Barcelona, Open Data BCN (CC BY 4.0). Walking routes by routing.openstreetmap.de. Map code: Leaflet.

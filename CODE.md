@@ -8,8 +8,8 @@ For Claude, or anyone who changes the code. This is the Barcelona copy. [MANUAL.
 
 1. Copy all files. Never write a function again from a description.
 2. Change only the city lines (list in `MANUAL.md`, "Lines in index.html that belong to Córdoba") and the data files. No tidying up, renaming or improving on the way.
-3. Same design: the four themes, colours, fonts, pins and icons stay. Only the theme names and the arch pin may change, if they do not fit the city, and only after asking the user.
-4. Compare with the master: `git diff --no-index CORDOBA/index.html NEW/index.html`, and the same for `sw.js`. Every changed line must be a city line. Put anything else back. `leaflet.js` and `leaflet.css` must be identical.
+3. Same design: the four themes, colours, fonts, pins and icons stay exactly the same in every city. Only `icon.png` is new.
+4. Compare with the master: `git diff --no-index CORDOBA/index.html NEW/index.html`, and the same for `sw.js`. Every changed line must be a city line. Put anything else back. `leaflet.js`, `leaflet.css` and `themes.js` must be identical.
 5. Run `node --check` on every `.js` file, and on the last script of `index.html` saved as a file.
 6. Run all tests from `city-kit.zip`. They use Córdoba names, positions and counts, so change those first. Run them on the untouched Córdoba app too: a test that fails there is a problem of the test.
 7. A bug found in a new city is fixed in Córdoba first, then copied to the others, and added to the table below.
@@ -49,7 +49,7 @@ Only what goes through `put(path, value)` reaches the other phones.
 | Shortest route | `shortest` (exact, up to 16 stops), `nearly` (above that), `dist`, `guess` |
 | Street paths | `path`, `overStreets` (from the saved paths), `findPath` (asked from the foot router) |
 | Hours and warnings | `hoursOn`, `warning`, `HOLIDAYS` |
-| Map | `levels`, `plainTiles`, `askLive`, `again` (tries again), `wear`, `LOOKS`, `MAP_PAINT`, `flagIcon` |
+| Map | `levels`, `plainTiles`, `askLive`, `again` (tries again), `wear`, `LOOKS`, `MAP_PAINT`, `painted` (paints a saved picture), `saved`, `flagIcon`, `PIN` |
 | Panel | `move`, `measure`, `ys`, `down`, `drags`, `up` |
 | Pages | `list`, `single`, `places`, `pick`, `history_`, `goPage`, `settings` |
 | Own places | `find` (search and links), `create`, `measureFar` |
@@ -60,7 +60,7 @@ Only what goes through `put(path, value)` reaches the other phones.
 
 ### Without signal (sw.js)
 
-- Three boxes: `barcelona-3` for the app, `barcelona-map-2` for the saved map, `barcelona-audio` for the audio. An update empties only the first.
+- Three boxes: `barcelona-4` for the app, `barcelona-map-3` for the saved map, `barcelona-audio` for the audio. An update empties only the first.
 - App files: the newest version if it answers within 5 seconds, otherwise the saved one. Map pictures: the saved one first. Audio is handled by the page.
 - Every new file must be added to `CORE`, once. Raise the number in `CACHE` with every update.
 
@@ -82,7 +82,7 @@ Use them gently: no bulk downloads, and always show the OpenStreetMap credit.
 - **All days** has more than 16 stops, so `nearly` finds a very short order there. Each single day uses `shortest`, which is exact.
 - **Metro, bus and train.** `RIDES` names the kinds of transport, `transit(to, from)` makes a Google Maps link with public transport, and walks longer than `FARWALK` (1200 metres) show that link. Each sight has its stations in `go` in `places.js`. The texts for each day are in the "Getting around" block of the day list.
 - **Plan of the audio guide.** Drawn for the Sagrada Família, with the words `nat`, `pas`, `glo` and `aps` in `guide.js`.
-- **Look.** Neutral themes: Light is white and grey, Dark is black and grey, one plain round pin (`PIN`), no city drawings. The saved map pictures are `plain-` and `night-`, coloured by `MAP_PAINT`.
+- **Saved map** pictures are `map-*.webp` in the main folder, not in `tiles/`. Themes are identical to Córdoba.
 - **Catalan** is the sixth language. Its audio is the Spanish one.
 - **Food** comes from the city's register of ground-floor premises (Ajuntament de Barcelona, 2024, CC BY 4.0), not from OpenStreetMap.
 
@@ -108,5 +108,6 @@ Use them gently: no bulk downloads, and always show the OpenStreetMap credit.
 | Whole app stopped after a small change | Two things in the code had the same name (`clock`, `ask`, `L`) | Search for a name before using it, then check the code | `node --check`, any test |
 | Texts left in English after a change | The English text no longer matched the language file | Change both together | `t24` |
 | Buttons cut off in German and Russian | Longer words | Shorter words chosen | `t24` |
+| A time just before a full hour showed the hour before (12:00 for 13:00) | Hours were cut off, minutes were rounded | `clock` rounds first, then splits | `t29` |
 
 `node --check` does not notice when `L` is used for something else. The map then does not appear, so open the app and look.

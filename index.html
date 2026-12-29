@@ -9,16 +9,16 @@
 <link rel="stylesheet" href="leaflet.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* plain and neutral: white and grey, black and grey, nothing that belongs to one city */
+/* The themes belong to no city: Original (blue and white), Light (white and ink), Dark (near black and white) */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141a26);--ink:light-dark(#17202f,#eef1f6);--dim:light-dark(#566175,#a3adbf);--line:light-dark(#dfe3ea,#2c3546);--soft:light-dark(#eef2f9,#1f2839);--blue:light-dark(#1f4e9e,#8fb4f5);--red:light-dark(#b13d24,#f09079);--fill:#1f4e9e;--seen:#d95f02}
 :root{--on:#fff;--onseen:#fff;--star:#b13d24;--bar:var(--bg);--panel:var(--fill);--onpanel:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-look=light]{color-scheme:light;--bg:#fff;--ink:#1c1e21;--dim:#5f646b;--line:#dfe1e4;--soft:#f0f1f3;--blue:#25282c;--red:#b3261e;--fill:#25282c;--seen:#70757c;--on:#fff;--onseen:#fff;--star:#b3261e;--bar:#fff;--panel:#25282c;--onpanel:#fff}
-:root[data-look=dark]{color-scheme:dark;--bg:#151618;--ink:#f1f2f4;--dim:#a6abb2;--line:#33363a;--soft:#25272a;--blue:#f1f2f4;--red:#ff8a80;--fill:#f1f2f4;--seen:#5d6269;--on:#17181a;--onseen:#fff;--star:#ff8a80;--bar:#1e2022;--panel:#33363a;--onpanel:#f1f2f4}
+:root[data-look=light]{color-scheme:light;--bg:#fff;--ink:#1c1d20;--dim:#5d6067;--line:#e0e1e3;--soft:#f1f1f0;--blue:#1c1d20;--red:#b3261e;--fill:#1c1d20;--seen:#bd520a;--star:#b3261e;--panel:#1c1d20}
+:root[data-look=dark]{color-scheme:dark;--bg:#17181a;--ink:#f0f0ee;--dim:#a8abb1;--line:#33363b;--soft:#26282c;--blue:#f0f0ee;--red:#ff8f80;--fill:#f0f0ee;--seen:#ec8a3e;--on:#17181a;--onseen:#1c1006;--star:#ff8f80;--panel:#2d3035;--onpanel:#f0f0ee}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;background:var(--soft);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:Figtree,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1,h2,h3{font-family:inherit;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -41,14 +41,16 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 .side button[aria-pressed=true]{background:var(--fill);color:var(--on)}
 .leaflet-container{font:inherit}.leaflet-control-attribution{font-size:11px!important}
 .pin{position:relative;width:36px;height:46px;filter:none}.pin svg{display:block;width:36px;height:46px;overflow:visible}
-.pin b{position:absolute;inset:7px 0 auto;text-align:center;color:var(--on);font:700 15px/1.3 Figtree,sans-serif}
-.pin.seen b{color:var(--onseen)}.pin.on{transform:rotate(var(--r,0deg)) scale(1.25);transform-origin:50% 100%}
+.pin b{position:absolute;inset:8px 0 auto;text-align:center;color:var(--on);font:700 15px/1.3 Figtree,sans-serif}
+.pin.seen b{color:var(--onseen)}
+.pin.on{transform:rotate(var(--r,0deg)) scale(1.25);transform-origin:50% 100%}
 .food{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #1f4e9e;color:#1f4e9e;box-shadow:0 1px 4px #0005;font:700 18px/21px Figtree,sans-serif;text-align:center}.food.seen{background:var(--seen);border-color:#fff;color:#fff}
-/* light and dark: only the map behind and the small round buttons */
-[data-look=light] #map{background:#f3f4f5}[data-look=light] .food{border-color:#25282c;color:#25282c}
-[data-look=dark] #map{background:#1b1c1f}[data-look=dark] #credit{background:#1b1c1fcc;color:#c5c9ce}[data-look=dark] #credit a{color:#f1f2f4}
-[data-look=dark] .food{background:#25272a;border-color:#f1f2f4;color:#f1f2f4}[data-look=dark] .food.seen{background:var(--seen);border-color:#151618;color:#fff}
-[data-look=dark] #here button{background:#f1f2f4;color:#17181a}[data-look=dark] #here .row button+button{background:#ffffff2b;color:#f1f2f4}
+[data-look=light] #map{background:#f3f3f1}[data-look=light] .food{border-color:#1c1d20;color:#1c1d20}[data-look=light] #here button{color:#1c1d20}
+[data-look=dark] #map{background:#17181a}[data-look=dark] #sheet{box-shadow:0 -1px 0 #33363b,0 -6px 24px #0008}[data-look=dark] .top,[data-look=dark] .side button,[data-look=dark] #gear{box-shadow:0 0 0 1px #33363b,0 2px 10px #0006}
+[data-look=dark] #credit{background:#17181acc;color:#c9cbd0}[data-look=dark] #credit a{color:#f0f0ee}
+[data-look=dark] .food{background:#26282c;border-color:#f0f0ee;color:#f0f0ee}[data-look] .food.seen{background:var(--seen);border-color:var(--bg);color:var(--onseen)}
+[data-look=dark] #here button{background:#f0f0ee;color:#17181a}[data-look=dark] #here .row button+button{background:#ffffff26;color:#f0f0ee}
+[data-look=light] .link,[data-look=dark] .link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .me{width:22px;height:22px;border-radius:50%;background:#1a73e8;border:4px solid #fff;box-shadow:0 0 0 6px #1a73e83a,0 1px 6px #0006}.me.aim::before{content:'';position:absolute;left:50%;top:-22px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom:15px solid #1a73e8}
 .pin,.food{transform:rotate(var(--r,0deg))}.pin{transform-origin:50% 100%}
 </style>
@@ -82,7 +84,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
   .opts select,.opts input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;-webkit-appearance:none;appearance:none}
   .save{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}.save b{color:var(--blue)}
   .stop{display:grid;grid-template-columns:38px 1fr auto;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px 0;align-items:start}
-  .stop>i{width:38px;height:38px;border-radius:19px 19px 8px 8px;background:var(--fill);color:var(--on);font-style:normal;font-weight:700;display:grid;place-items:center}
+  .stop>i{width:38px;height:38px;border-radius:50%;background:var(--fill);color:var(--on);font-style:normal;font-weight:700;display:grid;place-items:center}
   .stop.seen>i,.go.seen{background:var(--seen);color:var(--onseen)}
   .card{padding:14px 0;border-top:1px solid var(--line)}.card .stop{padding:0 0 10px}.stop.off>i{background:var(--soft);color:var(--blue)}
   .card .row{margin-top:0}.card .alt,.card .go{min-height:46px;font-size:15px}.alt small{display:block;font-weight:500;color:var(--dim)}
@@ -269,7 +271,7 @@ function path(a, b) {
 }
 
 /* ---------- opening hours ---------- */
-const mins = t => { const [h, m] = t.split(':'); return +h * 60 + +m; }, clock = m => `${Math.floor(m / 60) % 24}:${String(Math.round(m) % 60).padStart(2, '0')}`;
+const mins = t => { const [h, m] = t.split(':'); return +h * 60 + +m; }, clock = m => { m = Math.round(m); return `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`; };
 const dateOf = n => { const [y, m, d] = S.date.split('-'); return new Date(+y, m - 1, +d + n); };
 const dayOf = p => S.skip.includes(p.id) ? 0 : S.added[p.id] || p.day, isSeen = id => S.seen.includes(id);
 const dayDate = p => dateOf((S.added[p.id] || p.day || 1) - 1), DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -290,8 +292,8 @@ function warning(p, at) {
 /* ---------- look of the app, for this phone only ---------- */
 const LOOKS = {
   original: { route: '#1f4e9e', wide: 5, casing: '#fff', case: 10, pin: '#1f4e9e', seen: '#d95f02', edge: '#fff', ahead: '#6f93d3', bar: '#1f4e9e', tint: { restaurant: '#b13d24', quick: '#b13d24', cafe: '#8a5a2b', bakery: '#c4417c', ice: '#c4417c', bar: '#6a48a8', grocery: '#2c7a4b' } },
-  light: { route: '#25282c', wide: 5, casing: '#fff', case: 10, pin: '#25282c', seen: '#70757c', edge: '#fff', ahead: '#8b9097', bar: '#ffffff', tint: { restaurant: '#b13d24', quick: '#b13d24', cafe: '#8a5a2b', bakery: '#c4417c', ice: '#c4417c', bar: '#6a48a8', grocery: '#2c7a4b' } },
-  dark: { route: '#f1f2f4', wide: 5, casing: '#151618', case: 10, pin: '#f1f2f4', seen: '#5d6269', edge: '#151618', ahead: '#9a9fa6', bar: '#151618', tint: { restaurant: '#ff8f70', quick: '#ff8f70', cafe: '#d9a066', bakery: '#ff9cc4', ice: '#ff9cc4', bar: '#b79cff', grocery: '#7ed09a' } } };
+  light: { route: '#1c1d20', wide: 5, casing: '#fff', case: 10, pin: '#1c1d20', seen: '#bd520a', edge: '#fff', ahead: '#92959b', bar: '#ffffff', tint: { restaurant: '#b13d24', quick: '#b13d24', cafe: '#8a5a2b', bakery: '#c4417c', ice: '#c4417c', bar: '#6a48a8', grocery: '#2c7a4b' } },
+  dark: { route: '#f0f0ee', wide: 4, casing: '#17181a', case: 9, pin: '#f0f0ee', seen: '#ec8a3e', edge: '#17181a', ahead: '#8d9097', bar: '#17181a', tint: { restaurant: '#ff8f70', quick: '#ff8f70', cafe: '#d9a066', bakery: '#ff9cc4', ice: '#ff9cc4', bar: '#b79cff', grocery: '#7ed09a' } } };
 const night = matchMedia('(prefers-color-scheme:dark)'), wanted = () => S.look === 'auto' ? night.matches ? 'dark' : 'light' : LOOKS[S.look] ? S.look : 'original';
 let look = wanted(), C = LOOKS[look];
 const wear = () => { look = wanted(); C = LOOKS[look]; document.documentElement.dataset.look = look; document.querySelector('meta[name=theme-color]').content = C.bar; };
@@ -305,11 +307,17 @@ map.createPane('far').style.zIndex = 201; map.createPane('near').style.zIndex = 
 // weak signal: a picture that fails is hidden and asked for again, a little later each time
 const again = (alive, go, n = 0) => setTimeout(() => { if (alive()) navigator.onLine === false ? again(alive, go, n) : go(n + 1); }, Math.min(30, 2 * 2 ** n) * 1000);
 let gotMap = false, told = false;
-const saved = (f, b, l) => { const o = L.imageOverlay(f, b, { pane: l }); let n = 0;
+// the saved pictures exist once, in the normal colours. For Light and Dark the phone paints them, one after the other
+const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; let painter = Promise.resolve();
+const painted = (f, k) => new Promise((ok, no) => { const i = new Image(); i.onerror = no; i.onload = () => { try { const t = document.createElement('canvas'); t.width = i.naturalWidth; t.height = i.naturalHeight; const x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); const d = x.getImageData(0, 0, t.width, t.height); MAP_PAINT.run(k, d.data); x.putImageData(d, 0, 0); t.toBlob(b => ok(b ? URL.createObjectURL(b) : f)); } catch { ok(f); } }; i.src = f; });
+const saved = (f, b, l, k) => { const plain = k === 'original', o = L.imageOverlay(plain ? f : EMPTY, b, { pane: l }); let n = 0;
+  const failed = () => { if (!gotMap && !told && n > 0) { told = true; say('Weak signal', 'The map appears by itself as soon as it can load.'); } again(() => true, k => { n = k; plain ? o.setUrl(f + '?again=' + k) : paint(); }, n); };
+  const paint = () => { painter = painter.then(() => painted(n ? f + '?again=' + n : f, k)).then(u => { gotMap = true; o.setUrl(u); }, failed); };
+  if (!plain) { o.once('add', paint); return o; }
   o.on('load', () => { gotMap = true; o.setOpacity(1); });
-  o.on('error', () => { o.setOpacity(0); if (!gotMap && !told && n > 0) { told = true; say('Weak signal', 'The map appears by itself as soon as it can load.'); } again(() => true, k => { n = k; o.setUrl(f + '?again=' + k); }, n); }); return o; };
+  o.on('error', () => { o.setOpacity(0); failed(); }); return o; };
 const sets = {}, layersOf = k => { // the saved map in the colours of a look
-  if (!sets[k]) { sets[k] = { far: L.layerGroup(), near: L.layerGroup() }; (k === 'original' ? SAVED_MAP : THEME_MAP[k]).forEach(([l, f, b]) => saved(f, b, l).addTo(sets[k][l])); } return sets[k];
+  if (!sets[k]) { sets[k] = { far: L.layerGroup(), near: L.layerGroup() }; SAVED_MAP.forEach(([l, f, b]) => saved(f, b, l, k).addTo(sets[k][l])); } return sets[k];
 };
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 // the live street map, painted in the colours of the light or dark look on this phone
@@ -322,7 +330,7 @@ let live = false;
 const plainTiles = () => L.tileLayer(TILES, { maxZoom: 19, pane: 'live' }).on('tileerror', ({ tile: t }) => { t.style.visibility = 'hidden'; const url = t.src.split('?')[0], n = t.tries || 0; again(() => t.parentNode, k => { t.tries = k; t.src = url + '?again=' + k; }, n); }).on('tileload', ({ tile: t }) => t.style.visibility = '');
 const streets = {}, streetsOf = k => streets[k] || (streets[k] = k === 'original' ? plainTiles() : new Painted({ look: k, maxZoom: 19, pane: 'live' }));
 const levels = () => { // the saved map lies under the live one, so there is always something to see without signal
-  const k = look === 'original' || typeof THEME_MAP === 'undefined' ? 'original' : look, now = layersOf(k), top = live && (k === 'original' || typeof MAP_PAINT !== 'undefined') ? streetsOf(k) : null;
+  const k = typeof MAP_PAINT === 'undefined' ? 'original' : look, now = layersOf(k), top = live ? streetsOf(k) : null;
   for (const x in streets) if (streets[x] !== top) streets[x].remove(); if (top) top.addTo(map);
   if (now) { now.far.addTo(map); map.getZoom() >= 16.4 ? now.near.addTo(map) : now.near.remove(); }
   for (const x in sets) if (sets[x] !== now) { sets[x].far.remove(); sets[x].near.remove(); }
@@ -334,9 +342,9 @@ const askLive = () => { if (!live) probe.src = 'https://tile.openstreetmap.org/1
 probe.onerror = () => again(() => !live, askLive, Math.min(asks, 4)); addEventListener('online', askLive); document.addEventListener('visibilitychange', () => document.hidden || askLive()); askLive();
 
 const over = L.layerGroup().addTo(map); let me = null, meMark = null, tour = { order: [], total: 0 }, line = [], open = null, walk = null, watch = null;
-const PIN = c => `<svg viewBox="0 0 36 46"><path d="M18 45C15 38 2 30 2 17.5a16 16 0 0 1 32 0C34 30 21 38 18 45Z" fill="${c}" stroke="${C.edge}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+const PIN = c => `<svg viewBox="0 0 36 46"><path d="M18 45C14 38 3 29 3 17a15 15 0 0 1 30 0c0 12-11 21-15 28Z" fill="${c}" stroke="${C.edge}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 const colour = p => isSeen(p.id) ? C.seen : C.pin;
-// a numbered pin, the same in every theme
+// a numbered pin, the same shape in every theme and every city
 const flagIcon = (text, c, on, seen) => L.divIcon({ className: '', html: `<div class="pin ${on ? 'on' : ''} ${seen ? 'seen' : ''}">${PIN(c)}<b>${text}</b></div>`, iconSize: [36, 46], iconAnchor: [18, 46] });
 const onDay = d => PLACES.filter(p => dayOf(p) && (d === ALL || dayOf(p) === d)), stops = () => onDay(S.day);
 
@@ -972,13 +980,13 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-tour
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#tour').hidden) $('#tour [data-gx]').click(); });
 
 /* ---------- settings: only for this phone ---------- */
-const SWATCH = { original: ['#efece6', '#fff', '#fff', '#1f4e9e', '#1f4e9e', '#dfe3ea'], light: ['#e9ebed', '#fff', '#fff', '#25282c', '#25282c', '#d6d9dd'], dark: ['#1b1c1f', '#4b4f54', '#2c2f32', '#f1f2f4', '#f1f2f4', '#33363a'] };
+const SWATCH = { original: ['#efece6', '#fff', '#fff', '#1f4e9e', '#1f4e9e', '#dfe3ea'], light: ['#e9e9e6', '#fff', '#fff', '#1c1d20', '#1c1d20', '#fff'], dark: ['#1d1f22', '#3d4046', '#2d3035', '#f0f0ee', '#f0f0ee', '#2d3035'] };
 const picture = k => { const one = (k, x) => { const [ground, road, bar, route, pin, sheet_] = SWATCH[k]; return `<g clip-path="url(#c${x})"><path fill="${ground}" d="M0 0h160v92H0z"/><path d="M-5 60 60 30l50 40 60-30M60 30V-5M110 70v30" stroke="${road}" stroke-width="9" fill="none"/><path d="M28 45 60 30l50 40 26-13" stroke="${route}" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="28" cy="45" r="7" fill="${pin}"/><circle cx="136" cy="57" r="7" fill="${pin}"/><rect x="8" y="6" width="144" height="13" rx="5" fill="${bar}"/><path d="M0 78h160v14H0z" fill="${sheet_}"/></g>`; };
   return `<svg viewBox="0 0 160 92" aria-hidden="true"><defs><clipPath id="c${k}0"><path d="M0 0h160v92H0z"/></clipPath><clipPath id="c${k}1"><path d="M100 0h60v92H60z"/></clipPath></defs>${k === 'auto' ? one('light', k + 0) + one('dark', k + 1) : one(k, k + 0)}</svg>`; };
 function settings() {
   const now = LOOKS[S.look] || S.look === 'auto' ? S.look : 'original', box = $('#settings');
   box.innerHTML = `<header><h1 id="sett">Settings</h1><button class="alt" id="shut">Close</button></header><p class="note" style="margin-top:0">Only for this phone. Nobody else sees these changes.</p>
-    <h2>Theme</h2><div class="pickone" role="group" aria-label="Theme">${[['light', 'Light', 'White and grey'], ['dark', 'Dark', 'Black and grey'], ['auto', 'Automatic', 'Follows the light or dark mode of your phone'], ['original', 'Original', 'The first look, blue and white']].map(([k, a, b]) => `<button data-look="${k}" aria-pressed="${now === k}">${picture(k)}<b>${a}</b><small>${b}</small></button>`).join('')}</div>
+    <h2>Theme</h2><div class="pickone" role="group" aria-label="Theme">${[['light', 'Light', 'White and grey, black pins'], ['dark', 'Dark', 'Black and grey, white pins'], ['auto', 'Automatic', 'Follows the light or dark mode of your phone'], ['original', 'Original', 'The first look, blue and white']].map(([k, a, b]) => `<button data-look="${k}" aria-pressed="${now === k}">${picture(k)}<b>${a}</b><small>${b}</small></button>`).join('')}</div>
     <p class="note">Every theme uses the live map, and the saved map of Barcelona when there is no signal.</p>
     <h2>Language</h2><div class="pickone" role="group" aria-label="Language">${Object.entries(LANG).map(([k, a]) => `<button class="word" data-lang="${k}" lang="${k}" aria-pressed="${(TX ? S.lang : 'en') === k}" ${walk ? 'disabled' : ''}><b>${a}</b></button>`).join('')}</div>${walk ? '<p class="note">Tap Stop first, then change the language.</p>' : ''}`;
   if (typeof GUIDE2 !== 'undefined') { const d = document.createElement('div'); d.innerHTML = `<h2>Audio guides</h2><button class="alt" id="keep" style="width:100%">Save for use without signal</button><p class="note">About 5 MB in one language. Best on Wi-Fi.</p>`; box.append(d); (async () => { const x = await audioBox(), f = [GUIDE.file[gl()], GUIDE2.file[gl()]]; if (x && (await Promise.all(f.map(n => x.match(n)))).every(Boolean) && $('#keep')) { $('#keep').textContent = T('Saved on this phone ✓'); $('#keep').disabled = true; } })(); }
