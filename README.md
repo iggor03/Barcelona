@@ -1,10 +1,10 @@
-# Córdoba walking map
+# Barcelona walking map
 
-A two-day walking tour of Córdoba that finds the shortest route between 16 sights.
+A four-day walking tour of Barcelona that finds the shortest route between 26 sights, with 6 more to add. It also shows how to get to each one by metro, bus or train.
 
 ## Put it online
 
-1. Upload every file here, including the `tiles` folder, to a GitHub repository.
+1. Upload every file here to the main folder of a GitHub repository. There are no subfolders.
 2. Open Settings, then Pages. Under Branch choose `main` and `/ (root)`, then Save.
 3. After a minute or two, open the address GitHub shows in Safari and allow location.
 4. Tap Share, then Add to Home Screen.
@@ -17,11 +17,15 @@ Use the Places page in the app to add or remove stops. The route is worked out a
 
 ## Food
 
-The Food page shows about 450 places from OpenStreetMap, filtered by breakfast, lunch, dinner, snack, bar or grocery store. Go there now starts the walk. Adding a place to a day works out the shortest route again.
+The Food page shows 586 places from the city's register of premises, filtered by breakfast, lunch, dinner, snack, bar or grocery store. Go there now starts the walk. Adding a place to a day works out the shortest route again.
 
 ## Walking
 
 Start walking draws a path from where you are to the next stop. It gets shorter as you walk and is worked out again if you take another street. Mark a stop as visited, or skip it, to move on. Keep the app open with the screen on.
+
+## Metro, bus and train
+
+Every sight has a Getting there block with its stations and a button that opens public transport directions in Google Maps. Each day has a Getting around block with the best rides, tickets and the way from the airport. These need signal only for the Google Maps button.
 
 ## History
 
@@ -48,18 +52,18 @@ Paste the database address in the app under Places, Walking together, then tap I
 
 ## Settings
 
-The gear button opens Settings: theme (Light, Dark, Automatic or Original) and language (English, Spanish, German, Russian or Mandarin). Both are saved on that phone only and never shared.
+The gear button opens Settings: theme (Light, Dark, Automatic or Gaudí arches) and language (English, Spanish, German, Russian, Mandarin or Catalan). Both are saved on that phone only and never shared.
 
 ## Change it
 
 - `places.js`: sights, opening hours, prices and tips
 - `food.js`: places to eat, food shops, typical dishes and typical prices
-- `info.js`: the Info tab about the city and region
-- `CODE.md`: how the code works
-- `MANUAL.md`: how everything works, and how to make this app for another city
+- `CODE.md`: how the code works, and what is different from the Córdoba app
+- The manual for making this app for another city is in the [Córdoba repository](https://github.com/iggor03/Cordoba/blob/main/MANUAL.md)
 - `routes.js`: walking distances and street paths
-- `es.js`, `de.js`, `ru.js`, `zh.js`: texts in the other languages
+- `es.js`, `de.js`, `ru.js`, `zh.js`, `ca.js`: texts in the other languages
+- `guide.js` and the `.m4a` files: audio guides in English and Spanish
 - `themes.js` and the `light-` and `dark-` pictures: the saved maps of the two themes
 - `index.html`: the app
 
-Map data © OpenStreetMap contributors (openstreetmap.org/copyright). Walking routes by routing.openstreetmap.de. Map code: Leaflet.
+Map data © OpenStreetMap contributors (openstreetmap.org/copyright). Places to eat: Cens de locals en planta baixa 2024, Ajuntament de Barcelona, Open Data BCN (CC BY 4.0). Walking routes by routing.openstreetmap.de. Map code: Leaflet.
