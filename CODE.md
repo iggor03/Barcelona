@@ -60,7 +60,7 @@ Only what goes through `put(path, value)` reaches the other phones.
 
 ### Without signal (sw.js)
 
-- Three boxes: `barcelona-2` for the app, `barcelona-map-1` for the saved map, `barcelona-audio` for the audio. An update empties only the first.
+- Three boxes: `barcelona-3` for the app, `barcelona-map-2` for the saved map, `barcelona-audio` for the audio. An update empties only the first.
 - App files: the newest version if it answers within 5 seconds, otherwise the saved one. Map pictures: the saved one first. Audio is handled by the page.
 - Every new file must be added to `CORE`, once. Raise the number in `CACHE` with every update.
 
@@ -82,6 +82,7 @@ Use them gently: no bulk downloads, and always show the OpenStreetMap credit.
 - **All days** has more than 16 stops, so `nearly` finds a very short order there. Each single day uses `shortest`, which is exact.
 - **Metro, bus and train.** `RIDES` names the kinds of transport, `transit(to, from)` makes a Google Maps link with public transport, and walks longer than `FARWALK` (1200 metres) show that link. Each sight has its stations in `go` in `places.js`. The texts for each day are in the "Getting around" block of the day list.
 - **Plan of the audio guide.** Drawn for the Sagrada Família, with the words `nat`, `pas`, `glo` and `aps` in `guide.js`.
+- **Look.** Neutral themes: Light is white and grey, Dark is black and grey, one plain round pin (`PIN`), no city drawings. The saved map pictures are `plain-` and `night-`, coloured by `MAP_PAINT`.
 - **Catalan** is the sixth language. Its audio is the Spanish one.
 - **Food** comes from the city's register of ground-floor premises (Ajuntament de Barcelona, 2024, CC BY 4.0), not from OpenStreetMap.
 
