@@ -1,31 +1,33 @@
 // The Info tab and the short food note. NEW FOR EVERY CITY. Texts in the other languages: part @info in the language files, same order.
-// Sources: INE (people, 2026), AEMET normals for Córdoba airport and GHCN-Daily (weather), turismodecordoba.org and UNESCO (heritage, history).
+// Sources: Ajuntament de Barcelona (people, 1 January 2026), AEMET normals for Barcelona airport (weather), barcelona.cat and MUHBA (history), gencat.cat (region, languages), UNESCO (heritage).
 const INFO = {
-  title: 'Welcome to Córdoba',
+  title: 'Welcome to Barcelona',
   intro: [
-    'Córdoba lies on the river Guadalquivir in Andalusia, in the south of Spain. A thousand years ago it was the capital of a caliphate and one of the largest cities in Europe.',
-    'Today it is a calm city, known for the Mezquita, its white lanes and its courtyards full of flowers. The old town is small enough to see on foot.'
+    'Barcelona lies between the sea and a row of green hills, in the northeast of Spain. It is the capital of Catalonia and the second largest city in the country.',
+    'It is really several cities in one: the narrow lanes of the Gothic Quarter, the wide straight streets of the Eixample with the houses of Gaudí, and the old harbour with its beaches. The centre is easy to walk. For the hills, take the metro or a bus.'
   ],
-  facts: [['People', 'About 325,000'], ['Region', 'Andalusia'], ['Language', 'Spanish'], ['Money', 'Euro'], ['Weather in January', '4 to 15 °C'], ['Weather in July', '19 to 37 °C']],
+  facts: [['People', 'About 1.73 million'], ['Region', 'Catalonia'], ['Language', 'Catalan and Spanish'], ['Money', 'Euro'], ['Weather in January', '5 to 14 °C'], ['Weather in July', '20 to 28 °C']],
   history: [
-    ['Roman times', 'Córdoba is the capital of a Roman province. The bridge and the temple go back to then.'],
-    ['756', 'Abd al-Rahman I makes it the capital of his own Muslim state. He starts the great mosque some thirty years later.'],
-    ['929', 'The city becomes the seat of a caliphate, famous for its libraries, doctors and scholars.'],
-    ['1236', 'King Ferdinand III of Castile takes the city, and the mosque becomes a cathedral.'],
-    ['Today', 'UNESCO honours the Mezquita, the old town, the festival of the patios and the ruins of Medina Azahara.']
+    ['Roman times', 'Soldiers of the emperor Augustus settle here. Their small walled town, Barcino, lies under the Gothic Quarter.'],
+    ['1137', 'The ruling families of Barcelona and Aragon join. The city becomes a rich port with ships all over the Mediterranean.'],
+    ['1714', 'After a long siege, Barcelona loses a war over who will be king of Spain. Part of El Born is pulled down for a fortress.'],
+    ['1888', 'The old walls are gone and new streets are growing. A world fair brings the Arc de Triomf, and Gaudí and others give the city a new look.'],
+    ['1992', 'The Olympic Games open the city to the sea, with new beaches in place of old factories.'],
+    ['Today', 'UNESCO honours works by Gaudí, the Palau de la Música and the hospital of Sant Pau.']
   ],
-  regionTitle: 'About Andalusia',
+  regionTitle: 'About Catalonia',
   region: [
-    'Andalusia is the most southern region of mainland Spain and the one with the most people. Its capital is Seville.',
-    'Parts of it were under Muslim rule for almost 800 years, until Granada fell in 1492. You still see that in the buildings, the food and many place names. Flamenco comes from here too.'
+    'Catalonia is a region in the northeast of Spain, between the Pyrenees and the Mediterranean. It has its own parliament and government, and its own language, Catalan.',
+    'At big festivals you can see castells, towers made of people standing on each other. On 23 April, the day of Saint George, people give each other books and roses.'
   ],
   tips: [
     'People eat late: lunch around 14:00, dinner from about 20:30.',
-    'Many small shops close in the afternoon and on Sundays.',
+    'Street signs are in Catalan. Everyone also understands Spanish.',
+    'Most shops are closed on Sundays, and small ones often close at midday.',
     'Tips are not expected. Rounding up is a nice gesture.',
     'Tap water is safe to drink.'
   ],
-  speak: 'es', // the local language: whoever uses the app in it does not see the useful words
-  words: [['Hola', 'Hello'], ['Gracias', 'Thank you'], ['Por favor', 'Please'], ['La cuenta, por favor', 'The bill, please'], ['¿Dónde está…?', 'Where is…?']],
-  food: 'Salmorejo (thick cold tomato soup), flamenquín (fried pork and ham roll), rabo de toro (oxtail stew) and fried aubergine with cane honey.'
+  speak: 'ca', // the local language: whoever uses the app in it does not see the useful words
+  words: [['Hola', 'Hello'], ['Gràcies', 'Thank you'], ['Si us plau', 'Please'], ['El compte, si us plau', 'The bill, please'], ['On és…?', 'Where is…?']],
+  food: 'Pa amb tomàquet (bread with tomato and oil), bomba (fried potato ball with meat), canelons (baked pasta rolls with meat), fricandó (veal with mushrooms) and crema catalana (custard with burnt sugar).'
 };
