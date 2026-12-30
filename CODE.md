@@ -1,6 +1,6 @@
 # The code
 
-For Claude, or anyone who changes the code. This is the Barcelona copy. [MANUAL.md](https://github.com/iggor03/Cordoba/blob/main/MANUAL.md) in the Córdoba repository is the master and says what the app does and which data a city needs. This file says how the code works and how to copy it without new bugs. Last updated: 30 December 2026, version 21.
+For Claude, or anyone who changes the code. This is the Barcelona copy. [MANUAL.md](https://github.com/iggor03/Cordoba/blob/main/MANUAL.md) in the Córdoba repository is the master and says what the app does and which data a city needs. This file says how the code works and how to copy it without new bugs. Last updated: 30 December 2026, version 22.
 
 **The code in this repository is the real thing.** It already contains every fix. This file explains it and does not replace it. If the two disagree, the code is right: correct this file.
 
@@ -61,7 +61,7 @@ Only what goes through `put(path, value)` reaches the other phones.
 
 ### Without signal (sw.js)
 
-- Three boxes: `barcelona-21` for the app, `barcelona-map-3` for the saved map, `barcelona-audio` for the audio. An update empties only the first.
+- Three boxes: `barcelona-22` for the app, `barcelona-map-3` for the saved map, `barcelona-audio` for the audio. An update empties only the first.
 - App files: the newest version if it answers within 5 seconds, otherwise the saved one. Map pictures: the saved one first. Audio is handled by the page.
 - Every new file must be added to `CORE`, once. Raise the number in `CACHE` with every update.
 
@@ -113,5 +113,6 @@ Use them gently: no bulk downloads, and always show the OpenStreetMap credit.
 | Texts left in English after a change | The English text no longer matched the language file | Change both together | `t24` |
 | Buttons cut off in German and Russian | Longer words | Shorter words chosen | `t24` |
 | A time just before a full hour showed the hour before (12:00 for 13:00) | Hours were cut off, minutes were rounded | `clock` rounds first, then splits | `t29` |
+| Adding a place did nothing for 20 seconds or more | The app waited for a service that was down, without a limit | Address, distance and search requests stop after 4, 5 and 8 seconds, and the app goes on without the answer | `t31` |
 
 `node --check` does not notice when `L` is used for something else. The map then does not appear, so open the app and look.
