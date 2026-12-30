@@ -1,7 +1,7 @@
 // Keeps the app and the saved map on the phone so it opens without signal.
 // The map pictures live in their own box, which an update never empties.
-const CACHE = 'barcelona-4', PICS = 'barcelona-map-3', KEEP = [CACHE, PICS, 'barcelona-audio'];
-const CORE = ["./", "index.html", "leaflet.css", "leaflet.js", "places.js", "routes.js", "food.js", "info.js", "themes.js", "es.js", "de.js", "ru.js", "zh.js", "ca.js", "guide.js", "manifest.json", "icon.png"];
+const CACHE = 'barcelona-21', PICS = 'barcelona-map-3', KEEP = [CACHE, PICS, 'barcelona-audio'];
+const CORE = ["./", "index.html", "city-theme.js", "leaflet.css", "leaflet.js", "places.js", "routes.js", "food.js", "info.js", "themes.js", "es.js", "de.js", "ru.js", "zh.js", "ca.js", "guide.js", "manifest.json", "icon.png"];
 const MAPS = ["map-far01.webp", "map-far02.webp", "map-near01.webp", "map-near02.webp", "map-near03.webp", "map-near04.webp", "map-near05.webp", "map-near06.webp", "map-near07.webp", "map-near08.webp", "map-near09.webp", "map-near10.webp", "map-near11.webp", "map-near12.webp", "map-near13.webp", "map-near14.webp"];
 const older = f => caches.match(f, { ignoreSearch: true });
 const fill = async () => { const c = await caches.open(PICS); for (const f of MAPS) if (!await c.match(f)) try { const r = await older(f) || await fetch(f); if (r.ok) await c.put(f, r); } catch {} };

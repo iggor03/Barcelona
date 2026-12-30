@@ -17,7 +17,7 @@ Use the Places page in the app to add or remove stops. The route is worked out a
 
 ## Food
 
-The Food page shows 586 places from the city's register of premises, filtered by breakfast, lunch, dinner, snack, bar or grocery store. Go there now starts the walk. Adding a place to a day works out the shortest route again.
+The Food page shows 765 places from OpenStreetMap and the city's register of premises, compared on 30 December 2026, filtered by breakfast, lunch, dinner, snack, bar or grocery store. Go there now starts the walk. Adding a place to a day works out the shortest route again.
 
 ## Walking
 
@@ -52,7 +52,7 @@ Paste the database address in the app under Places, Walking together, then tap I
 
 ## Settings
 
-The gear button opens Settings: theme (Light, Dark, Automatic or Original) and language (English, Spanish, German, Russian, Mandarin or Catalan). Both are saved on that phone only and never shared.
+The gear button opens Settings: theme (Barcelona, Light or Dark) and language (English, Spanish, German, Russian, Mandarin or Catalan). Both are saved on that phone only and never shared.
 
 ## Change it
 
@@ -64,7 +64,8 @@ The gear button opens Settings: theme (Light, Dark, Automatic or Original) and l
 - `es.js`, `de.js`, `ru.js`, `zh.js`, `ca.js`: texts in the other languages
 - `guide.js` and the `.m4a` files: audio guides in English and Spanish
 - `info.js`: the Info tab about the city and region
-- `themes.js`: paints the map for the Light and Dark themes
+- `city-theme.js`: the Barcelona theme, its colours and logo
+- `themes.js`: paints the map for the Barcelona and Dark themes
 - `index.html`: the app
 
-Map data © OpenStreetMap contributors (openstreetmap.org/copyright). Places to eat: Cens de locals en planta baixa 2024, Ajuntament de Barcelona, Open Data BCN (CC BY 4.0). Walking routes by routing.openstreetmap.de. Map code: Leaflet.
+Map data © OpenStreetMap contributors (openstreetmap.org/copyright). Places to eat: © OpenStreetMap contributors (ODbL) and Cens de locals en planta baixa 2024, Ajuntament de Barcelona, Open Data BCN (CC BY 4.0). Walking routes by routing.openstreetmap.de. Map code: Leaflet.
